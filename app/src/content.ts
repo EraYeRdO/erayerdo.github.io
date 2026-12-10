@@ -20,7 +20,7 @@ const tr = {
   docLabel: "Özgeçmiş",
   traits: ["yapay zekâ", "otonom sistemler", "sinyal işleme", "elektronik tasarım"],
   greeting: "Merhaba.",
-  bio: "Ben Eray. *Elektrik-elektronik mühendisiyim* ve Marmara Üniversitesi'nden 2027'de mezun oluyorum. Yapay zekâ, otonom sistemler, sinyal işleme ve elektronik tasarım ilgimi çeken konular. Bu sitede yaptıklarımı ve ilgimi çeken şeyleri paylaşıyorum.",
+  bio: "Ben Eray, Marmara Üniversitesi'nden bir *elektrik-elektronik mühendisiyim*. Yapay zekâ, otonom sistemler, sinyal işleme ve elektronik tasarım ilgimi çeken konular. Bu sitede yaptıklarımı ve ilgimi çeken şeyleri paylaşıyorum.",
   education: [
     { title: "Marmara Üniversitesi", place: "Elektrik-Elektronik Mühendisliği, Teknoloji Fakültesi", period: "2022\u00a0–\u00a02027", circled: true },
     { title: "Fen Bilimleri Anadolu Lisesi", place: "Okul birincisi olarak mezuniyet", period: "2018\u00a0–\u00a02022" },
@@ -105,7 +105,7 @@ const en: typeof tr = {
   docLabel: "Curriculum Vitae",
   traits: ["artificial intelligence", "autonomous systems", "signal processing", "electronic design"],
   greeting: "Hello.",
-  bio: "I'm Eray. *I'm an electrical-electronics engineer*, graduating from Marmara University in 2027. Artificial intelligence, autonomous systems, signal processing and electronic design are the topics I'm interested in. I use this site to share my work and the things that catch my interest.",
+  bio: "I'm Eray, *an electrical-electronics engineer* from Marmara University. Artificial intelligence, autonomous systems, signal processing and electronic design are the topics I'm interested in. I use this site to share my work and the things that catch my interest.",
   education: [
     { title: "Marmara University", place: "Electrical-Electronics Engineering, Faculty of Technology", period: "2022\u00a0–\u00a02027", circled: true },
     { title: "Fen Bilimleri Anadolu Lisesi", place: "Graduated first in class", period: "2018\u00a0–\u00a02022" },
