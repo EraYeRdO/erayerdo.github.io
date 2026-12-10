@@ -1006,6 +1006,14 @@ const CSS = `
   .mgn-portrait-img img,.mgn-tool,.mgn-card>button,.mgn-qr{transition:none}
 }
 /* additions for this site */
+.mgn-stack{list-style:none;margin:clamp(30px,4cqi,60px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(104px,10cqi,150px),1fr));gap:clamp(26px,3cqi,44px) clamp(14px,2cqi,30px);max-width:1100px}
+.mgn-stack-cell{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.mgn-stack-cell .mgn-tool{width:clamp(56px,5.4cqi,76px);font-size:clamp(18px,1.8cqi,25px)}
+.mgn-stack-cell:hover .mgn-tool{transform:translateY(-6px) rotate(-5deg)}
+.mgn-stack-name{font-size:clamp(14px,1.15cqi,17px);line-height:1.25;color:var(--fg);max-width:12ch;font-weight:400}
+.mgn-stack-intro{max-width:60ch;margin-top:18px}
+@container (max-width:520px){.mgn-stack{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 10px}.mgn-stack-name{font-size:13px}}
+
 .mgn-cats{display:flex;flex-wrap:wrap;gap:clamp(12px,1.4cqi,20px) clamp(14px,2cqi,30px);margin-top:clamp(26px,3cqi,44px);max-width:46ch}
 .mgn-cat{font-weight:500;font-size:clamp(14px,1.2cqi,17px);padding:8px 14px;color:var(--muted);transition:color .3s}
 .mgn-cat::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--cat);margin-right:9px;vertical-align:1px}
@@ -1853,107 +1861,36 @@ function Education({ info, intro, education, cvUrl, cvNote, languages }: {
   )
 }
 
-function Skills({ info, tools, toolNote, intro, skills, books, booksNote }: {
+function Skills({ info, tools, intro, books, booksNote }: {
   info: SheetInfo; tools: MgnTool[]; toolNote: string; intro: string; skills: string[]; books: { title: string; color: string }[]; booksNote: string
 }) {
-  const [on, setOn] = React.useState(-1)
-  const grouped = tools.some((t) => t.items && t.items.length)
-  const [sel, setSel] = React.useState(0)
-  const note = grouped ? toolNote : on >= 0 && tools[on] ? tools[on].name + (tools[on].note ? " — " + tools[on].note : "") : toolNote
-  const list = grouped ? (tools[sel] && tools[sel].items) || [] : skills
   return (
     <Sheet info={info}>
       <div className="mgn-skills">
-        <div className="mgn-skills-top">
-          <div>
-            <Heading text={LB.skills} seed={12} />
-            {grouped ? (
-              <div className="mgn-cats" data-ink role="tablist" aria-label={LB.skills}>
-                {tools.map((t, i) => (
-                  <button
-                    key={i}
-                    role="tab"
-                    aria-selected={sel === i}
-                    aria-controls="mgn-skill-list"
-                    className="mgn-cat"
-                    style={{ "--cat": t.bg } as React.CSSProperties}
-                    onPointerEnter={(e) => { if (e.pointerType !== "touch") setSel(i) }}
-                    onFocus={() => setSel(i)}
-                    onClick={() => setSel(i)}
-                  >
-                    <span className="mgn-mk">
-                      {t.name}
-                      {sel === i && <PenMark kind="oval" seed={130 + i} padX={12} padY={7} />}
-                    </span>
-                  </button>
-                ))}
-              </div>
-            ) : (
-            <div className="mgn-tools" data-ink onPointerLeave={() => setOn(-1)}>
-              {tools.map((t, i) => (
-                <button
-                  key={i}
-                  className="mgn-tool"
-                  style={{ background: t.bg, color: t.fg }}
-                  data-on={on === i}
-                  aria-label={t.name}
-                  onPointerEnter={() => setOn(i)}
-                  onFocus={() => setOn(i)}
-                  onBlur={() => setOn(-1)}
-                  onClick={() => setOn(i)}
-                >
-                  {t.mark === "figma" ? <FigmaMark /> : t.mark}
-                </button>
-              ))}
-              <PenMark kind="oval" seed={13} padX={6} padY={6} />
-            </div>
-            )}
-            <div className="mgn-tool-note mgn-hand" aria-live="polite">
-              <span key={on} className="mgn-note-swap">
-                {note}
+        <Heading text={LB.skills} seed={12} />
+        {intro && (
+          <p className="mgn-p mgn-muted mgn-stack-intro" data-rise>
+            {intro}
+          </p>
+        )}
+        <ul className="mgn-stack" data-ink>
+          {tools.map((t, i) => (
+            <li key={i} className="mgn-stack-cell" style={{ "--d": i } as React.CSSProperties}>
+              <span className="mgn-tool" style={{ background: t.bg, color: t.fg }} aria-hidden="true">
+                {t.mark === "figma" ? <FigmaMark /> : t.mark}
               </span>
+              <span className="mgn-stack-name">{t.name}</span>
+            </li>
+          ))}
+        </ul>
+        {books.length > 0 && (
+          <div className="mgn-books" data-ink>
+            <BookStack books={books} />
+            <div className="mgn-books-note mgn-hand">
+              <span className="mgn-write">{booksNote}</span>
             </div>
           </div>
-          {grouped && tools[sel] && (
-            <div className="mgn-cat-panel" role="tabpanel">
-              <div className="mgn-cat-title mgn-hand" key={"t" + sel}>{tools[sel].name}</div>
-              <ul className="mgn-skill-list mgn-cat-list" id="mgn-skill-list" key={"g" + sel}>
-                {list.map((x, k) => (
-                  <li key={k}>{x}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {books.length > 0 && (
-            <div className="mgn-books" data-ink>
-              <BookStack books={books} />
-              <div className="mgn-books-note mgn-hand">
-                <span className="mgn-write">{booksNote}</span>
-                <svg viewBox="0 0 60 50" className="mgn-ink" aria-hidden="true" style={{ display: "block", width: 54, height: 44, marginLeft: "auto" }}>
-                  <Arrow a={[44, 4]} b={[18, 44]} bend={-0.35} head={8} />
-                </svg>
-              </div>
-            </div>
-          )}
-        </div>
-        <div className="mgn-skills-low">
-          <div>
-            <p className="mgn-p mgn-muted" data-rise>
-              {intro}
-            </p>
-            <div className="mgn-more mgn-hand" data-ink>
-              <Doodle kind="pencil" />
-              <span className="mgn-write">{LB.more}</span>
-            </div>
-          </div>
-          {!grouped && (
-            <ul className="mgn-skill-list" data-rise>
-              {skills.map((s, i) => (
-                <li key={i}>{s}</li>
-              ))}
-            </ul>
-          )}
-        </div>
+        )}
       </div>
     </Sheet>
   )

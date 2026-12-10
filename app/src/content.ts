@@ -32,13 +32,7 @@ const tr = {
     { name: "İngilizce", level: "C1", value: 0.84 },
     { name: "Fransızca", level: "A1", value: 0.17 },
   ] as MgnLanguage[],
-  toolNote: "bir alana dokunun",
-  skillGroups: [
-    { name: "Devre ve PCB tasarımı", items: ["Altium Designer", "LTspice", "Proteus Professional"] },
-    { name: "Modelleme ve simülasyon", items: ["MATLAB", "Simulink", "Simscape"] },
-    { name: "Aydınlatma ve elektrik projelendirme", items: ["DIALux", "DIALux evo", "AutoCAD", "EPLAN Electric P8"] },
-    { name: "Programlama dili", items: ["Python"] },
-  ],
+  toolNote: "",
   skillsIntro: "",
   skills: ["ESP32", "Mikrodenetleyici programlama", "Seri / UART haberleşme", "Python, Tkinter", "Altium Designer", "PCB ve devre tasarımı", "Güç elektroniği testleri", "LTSpice, Proteus", "MATLAB, Simulink", "PSD kestirimi", "LMS uyarlamalı filtreleme", "EKG sinyal modelleme", "LLM, açıklanabilir yapay zekâ", "AutoCAD, EPLAN Electric P8, DIALux evo"],
   projectsNote: "ayrıntılar için bir projeye dokunun",
@@ -121,13 +115,7 @@ const en: typeof tr = {
     { name: "English", level: "C1", value: 0.84 },
     { name: "French", level: "A1", value: 0.17 },
   ],
-  toolNote: "tap a field",
-  skillGroups: [
-    { name: "Circuit and PCB design", items: ["Altium Designer", "LTspice", "Proteus Professional"] },
-    { name: "Modelling and simulation", items: ["MATLAB", "Simulink", "Simscape"] },
-    { name: "Lighting and electrical design", items: ["DIALux", "DIALux evo", "AutoCAD", "EPLAN Electric P8"] },
-    { name: "Programming language", items: ["Python"] },
-  ],
+  toolNote: "",
   skillsIntro: "",
   skills: ["ESP32", "Microcontroller programming", "Serial / UART communication", "Python, Tkinter", "Altium Designer", "PCB and circuit design", "Power electronics testing", "LTSpice, Proteus", "MATLAB, Simulink", "PSD estimation", "LMS adaptive filtering", "ECG signal modelling", "LLMs, explainable AI", "AutoCAD, EPLAN Electric P8, DIALux evo"],
   projectsNote: "tap a project for the details",
@@ -195,7 +183,20 @@ const LOOK = [
   { accent: "#c0703f", coverImage: P + "2fa-kod.png", images: [P + "2fa-tus.png", P + "2fa-kod.png", P + "2fa-sure.png"], screens: ["image", "image", "image"] },
   { accent: "#3f5f8f", coverImage: P + "saglik-ekg.png", images: [P + "saglik-veri.png", P + "saglik-ekg.png", P + "saglik-pcb.png"], screens: ["image", "image", "image"] },
 ]
-const CAT_COLORS = ["#a5915f", "#0076a8", "#00305e", "#306998"]
+// one tile per program, in Eray's order: monogram, tile colour, letter colour
+const TOOLS: MgnTool[] = [
+  { name: "Altium Designer", mark: "Ad", bg: "#a5915f", fg: "#fff" },
+  { name: "LTspice", mark: "Lt", bg: "#1f4e79", fg: "#fff" },
+  { name: "Proteus Professional", mark: "Pr", bg: "#4d7a3a", fg: "#fff" },
+  { name: "MATLAB", mark: "M", bg: "#0076a8", fg: "#fff" },
+  { name: "Simulink", mark: "Sl", bg: "#d9622b", fg: "#fff" },
+  { name: "Simscape", mark: "Ss", bg: "#3f8f6b", fg: "#fff" },
+  { name: "DIALux", mark: "Dx", bg: "#f2b400", fg: "#2a2a2a" },
+  { name: "DIALux evo", mark: "Ev", bg: "#c98a10", fg: "#fff" },
+  { name: "AutoCAD", mark: "A", bg: "#b8242f", fg: "#fff" },
+  { name: "EPLAN Electric P8", mark: "P8", bg: "#00305e", fg: "#fff" },
+  { name: "Python", mark: "Py", bg: "#306998", fg: "#ffd43b" },
+]
 const CERTS = [
   { title: "MATLAB Onramp", org: "MathWorks", f: "MathWorks-MATLAB-Onramp" },
   { title: "Simulink Onramp", org: "MathWorks", f: "MathWorks-Simulink-Onramp" },
@@ -208,7 +209,7 @@ export function content(lang: Lang) {
   return {
     ...c,
     projects: c.projects.map((p, i) => ({ ...p, ...LOOK[i] })) as MgnProject[],
-    tools: c.skillGroups.map((g, i) => ({ name: g.name, mark: "", bg: CAT_COLORS[i], fg: "#fff", items: g.items })) as MgnTool[],
+    tools: TOOLS,
     certs: CERTS.map((x, i) => ({ title: x.title, org: x.org, when: c.certWhen[i], image: A + x.f + ".jpg", href: A + x.f + ".pdf" })) as MgnCert[],
     cvUrl: CV,
     cv: CV,
