@@ -91,7 +91,7 @@ const tr = {
   jobs: [
     { title: "Armtek Elektrik", role: "Proje mühendisliği stajyeri", period: "Eyl 2026 – bugün", text: "Trafo merkezleri için müşteri gereksinimlerini EPLAN Electric P8 şemalarına ve projeye hazır tasarımlara dönüştürüyorum." },
     { title: "CRC Elektronik", role: "Test mühendisliği stajyeri", period: "Haz – Eyl 2025", text: "Dört farklı DC güç sistemi ünitesini osiloskop, multimetre ve DC güç kaynaklarıyla fonksiyon ve yük testlerinden geçirdim; aynı ünitelerin üretiminde güç bileşenlerini ve bağlantılarını doğruladım." },
-    { title: "Huawei", role: "Yapay zekâ araştırma stajyeri", period: "Haz – Eyl 2024", text: "Veri setlerini hazırlayıp büyük dil modellerini beş farklı yöntemle eğittim; çıktıları açıklanabilir yapay zekâ (XAI) yöntemleriyle değerlendirip bulguları raporladım. LLM mimarileri, öneri sistemleri ve uygulamalı makine öğrenmesi eğitimlerini tamamladım." },
+    { title: "Huawei Technologies Co. Ltd.", role: "Yapay zekâ araştırma stajyeri", period: "Haz – Eyl 2024", text: "Veri setlerini hazırlayıp büyük dil modellerini beş farklı yöntemle eğittim; çıktıları açıklanabilir yapay zekâ (XAI) yöntemleriyle değerlendirip bulguları raporladım. LLM mimarileri, öneri sistemleri ve uygulamalı makine öğrenmesi eğitimlerini tamamladım." },
   ] as MgnJob[],
   certWhen: ["29 Kasım 2024 · 3 sa 35 dk", "30 Kasım 2024 · 3 sa 10 dk", "5 Aralık 2024 · 2 sa 15 dk", "4 Aralık 2026 · 1 sa 15 dk"],
 }
@@ -168,7 +168,7 @@ const en: typeof tr = {
   jobs: [
     { title: "Armtek Elektrik", role: "Project engineering intern", period: "Sep 2026 – now", text: "I turn customer requirements for transformer substations into EPLAN Electric P8 schematics and project-ready designs." },
     { title: "CRC Elektronik", role: "Test engineering intern", period: "Jun – Sep 2025", text: "I ran functional and load tests on four types of DC power system units with oscilloscopes, multimeters and DC power supplies, and validated power components and connections during their production." },
-    { title: "Huawei", role: "AI research intern", period: "Jun – Sep 2024", text: "I prepared datasets and trained large language models with five training methods, evaluated their outputs with explainable AI (XAI) methods and documented the findings. I also completed training on LLM architectures, recommender systems and applied machine learning." },
+    { title: "Huawei Technologies Co. Ltd.", role: "AI research intern", period: "Jun – Sep 2024", text: "I prepared datasets and trained large language models with five training methods, evaluated their outputs with explainable AI (XAI) methods and documented the findings. I also completed training on LLM architectures, recommender systems and applied machine learning." },
   ],
   certWhen: ["29 November 2024 · 3 h 35 min", "30 November 2024 · 3 h 10 min", "5 December 2024 · 2 h 15 min", "4 December 2026 · 1 h 15 min"],
 }
