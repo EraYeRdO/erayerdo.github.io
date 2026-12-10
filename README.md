@@ -1,6 +1,6 @@
 # Eray · Portfolio
 
-Kişisel portfolio sitem: çalışmalar, projeler ve sertifikalar. Tasarım "yumuşak beton" havasında: imleçle eğilen grenli bir renk alanı, Fraunces serif başlıklar, Türkçe ve İngilizce dil desteği.
+Kişisel portfolio sitem: çalışmalar, projeler ve sertifikalar. Tasarım bir gece galerisi havasında: saten dokulu canlı bir arka plan üzerinde projeler ve sertifikalardan oluşan bir el kart 3D yelpaze gibi açılıyor, kaydırdıkça katlanıp dökülüyor. Türkçe ve İngilizce dil desteği var.
 
 Canlı adres: https://erayerdo.github.io
 
@@ -10,7 +10,7 @@ Bütün içerik `index.html` dosyasının sonundaki `<script>` bölümünde duru
 
 - `T`: arayüz metinleri (TR ve EN sözlükleri)
 - `projects`: projeler (`id` adres adı, `t`, `d`, `tags`, `art` kapak deseni: spectrum/otp/ecg, `goal`, `how`, `result`, `tools`, isteğe bağlı `imgs` ve `u` GitHub linki). Detay paneli `#proje-<id>` adresiyle doğrudan açılır.
-- `road`: deneyim yol haritasının durakları (`future:true` kesik çizgili hedef durağı)
+- `road`: deneyim yol haritasının durakları
 - `certs`: sertifikalar (`f`: `assets/` içindeki `.jpg` önizleme ve `.pdf` dosyasının ortak adı)
 - `info`, `skills`, `social`: kişisel bilgiler, beceriler, alt kısımdaki bağlantılar
 
@@ -19,3 +19,5 @@ Yeni bir sertifika için PDF'i ve ondan alınmış bir JPG önizlemeyi `assets/`
 ## Yayın
 
 `main` dalına yapılan her değişiklik GitHub Pages ile birkaç dakika içinde yayına çıkar. Derleme adımı yok.
+
+`hairline-header.html`, Hakkımda bölümündeki etkileşimli ESP32 çizimidir ([@lucasmarkes/hairline](https://lucasmarkes.com/lab/hairline) motoruyla).
