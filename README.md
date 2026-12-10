@@ -27,4 +27,4 @@ npm run build
 
 ## Program simgeleri
 
-`assets/tools/` içindeki simgeler: LTspice, Proteus ve AutoCAD [Simple Icons](https://simpleicons.org) (CC0); MATLAB, Python ve Canva [Devicon](https://devicon.dev) (MIT); Word, Excel ve PowerPoint [vscode-icons](https://github.com/vscode-icons/vscode-icons) (MIT). Markalar sahiplerine aittir.
+`assets/tools/` içindeki simgeler: LTspice, Proteus ve AutoCAD [Simple Icons](https://simpleicons.org) (CC0); MATLAB, Python ve Canva [Devicon](https://devicon.dev) (MIT); Word, Excel ve PowerPoint [vscode-icons](https://github.com/vscode-icons/vscode-icons) (MIT). Altium Designer, Simulink, Simscape, EPLAN Electric P8, DIALux ve DIALux evo simgelerini Eray kendisi sağladı. Markalar sahiplerine aittir.

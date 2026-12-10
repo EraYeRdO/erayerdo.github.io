@@ -188,18 +188,17 @@ const LOOK = [
   { accent: "#3f5f8f", coverImage: P + "saglik-ekg.png", images: [P + "saglik-veri.png", P + "saglik-ekg.png", P + "saglik-pcb.png"], screens: ["image", "image", "image"] },
 ]
 const T = "/assets/tools/"
-// real app icons where a freely usable file exists; a monogram until the rest arrive
 const TOOLS: MgnTool[] = [
-  { name: "Altium Designer", mark: "Ad", bg: "#a5915f", fg: "#fff" },
+  { name: "Altium Designer", mark: "", bg: "", fg: "", icon: T + "altium.png", fit: "full" },
   { name: "LTspice", mark: "", bg: "", fg: "", icon: T + "ltspice.svg" },
   { name: "Proteus Professional", mark: "", bg: "", fg: "", icon: T + "proteus.svg" },
   { name: "MATLAB", mark: "", bg: "", fg: "", icon: T + "matlab.svg" },
-  { name: "Simulink", mark: "Sl", bg: "#d9622b", fg: "#fff" },
-  { name: "Simscape", mark: "Ss", bg: "#3f8f6b", fg: "#fff" },
-  { name: "DIALux", mark: "Dx", bg: "#f2b400", fg: "#2a2a2a" },
-  { name: "DIALux evo", mark: "Ev", bg: "#c98a10", fg: "#fff" },
+  { name: "Simulink", mark: "", bg: "", fg: "", icon: T + "simulink.png" },
+  { name: "Simscape", mark: "", bg: "", fg: "", icon: T + "simscape.png", fit: "wide" },
+  { name: "DIALux", mark: "", bg: "", fg: "", icon: T + "dialux.png", fit: "wide" },
+  { name: "DIALux evo", mark: "", bg: "", fg: "", icon: T + "dialuxevo.png", fit: "wide" },
   { name: "AutoCAD", mark: "", bg: "", fg: "", icon: T + "autocad.svg" },
-  { name: "EPLAN Electric P8", mark: "P8", bg: "#00305e", fg: "#fff" },
+  { name: "EPLAN Electric P8", mark: "", bg: "", fg: "", icon: T + "eplan.png", fit: "wide" },
   { name: "Python", mark: "", bg: "", fg: "", icon: T + "python.svg" },
   { name: "Microsoft Word", mark: "", bg: "", fg: "", icon: T + "word.svg" },
   { name: "Microsoft Excel", mark: "", bg: "", fg: "", icon: T + "excel.svg" },

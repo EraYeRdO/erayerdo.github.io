@@ -76,7 +76,7 @@ export type MgnProject = {
   slug?: string
 }
 
-export type MgnTool = { name: string; mark: string; bg: string; fg: string; note?: string; items?: string[]; icon?: string }
+export type MgnTool = { name: string; mark: string; bg: string; fg: string; note?: string; items?: string[]; icon?: string; fit?: "full" | "wide" }
 export type MgnEducation = { title: string; place?: string; period?: string; circled?: boolean }
 export type MgnLanguage = { name: string; level: string; value: number }
 export type MgnFact = { doodle: MgnDoodle; text: string }
@@ -1031,6 +1031,9 @@ const CSS = `
 .mgn-stack{grid-template-columns:repeat(5,minmax(0,1fr));max-width:980px}
 .mgn-tool-app{background:#fff}
 .mgn-tool-app img{width:64%;height:64%;object-fit:contain}
+.mgn-tool-app[data-fit=wide] img{width:86%}
+.mgn-tool-app[data-fit=full]{background:none;overflow:hidden}
+.mgn-tool-app[data-fit=full] img{width:100%;height:100%}
 .mgn-stack-intro{max-width:60ch;margin-top:18px}
 @container (max-width:520px){.mgn-stack{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 10px}.mgn-stack-name{font-size:13px}}
 
@@ -1898,7 +1901,7 @@ function Skills({ info, tools, intro, books, booksNote }: {
           {tools.map((t, i) => (
             <li key={i} className="mgn-stack-cell" style={{ "--d": i } as React.CSSProperties}>
               {t.icon ? (
-                <span className="mgn-tool mgn-tool-app" aria-hidden="true">
+                <span className="mgn-tool mgn-tool-app" data-fit={t.fit} aria-hidden="true">
                   <img src={t.icon} alt="" loading="lazy" decoding="async" />
                 </span>
               ) : (
