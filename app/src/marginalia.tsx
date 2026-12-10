@@ -76,7 +76,7 @@ export type MgnProject = {
   slug?: string
 }
 
-export type MgnTool = { name: string; mark: string; bg: string; fg: string; note?: string }
+export type MgnTool = { name: string; mark: string; bg: string; fg: string; note?: string; items?: string[] }
 export type MgnEducation = { title: string; place?: string; period?: string; circled?: boolean }
 export type MgnLanguage = { name: string; level: string; value: number }
 export type MgnFact = { doodle: MgnDoodle; text: string }
@@ -1006,6 +1006,13 @@ const CSS = `
   .mgn-portrait-img img,.mgn-tool,.mgn-card>button,.mgn-qr{transition:none}
 }
 /* additions for this site */
+.mgn-cats{display:flex;flex-wrap:wrap;gap:clamp(12px,1.4cqi,20px) clamp(14px,2cqi,30px);margin-top:clamp(26px,3cqi,44px);max-width:46ch}
+.mgn-cat{font-weight:500;font-size:clamp(14px,1.2cqi,17px);padding:8px 14px;color:var(--muted);transition:color .3s}
+.mgn-cat::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--cat);margin-right:9px;vertical-align:1px}
+.mgn-cat[aria-selected=true],.mgn-cat:hover{color:var(--fg)}
+.mgn-cat-list{animation:mgn-swap .45s cubic-bezier(.2,.8,.2,1);columns:1!important}
+.mgn-cat-panel{align-self:center;min-height:16em}
+.mgn-cat-title{font-size:clamp(22px,2.2cqi,32px);margin-bottom:14px;animation:mgn-swap .45s cubic-bezier(.2,.8,.2,1)}
 .mgn-lang{grid-template-columns:8em auto 1fr!important}
 .mgn-lvl{font-size:clamp(20px,1.9cqi,26px);padding:0 .25em;justify-self:start}
 .mgn-print{margin:0;background:#fbfaf7;padding:clamp(6px,.7cqi,10px) clamp(6px,.7cqi,10px) clamp(8px,.9cqi,14px);box-shadow:0 1px 0 rgba(0,0,0,.06),0 22px 40px -22px rgba(0,0,0,.55),0 8px 14px -10px rgba(0,0,0,.3);position:relative}
@@ -1850,13 +1857,38 @@ function Skills({ info, tools, toolNote, intro, skills, books, booksNote }: {
   info: SheetInfo; tools: MgnTool[]; toolNote: string; intro: string; skills: string[]; books: { title: string; color: string }[]; booksNote: string
 }) {
   const [on, setOn] = React.useState(-1)
-  const note = on >= 0 && tools[on] ? tools[on].name + (tools[on].note ? " — " + tools[on].note : "") : toolNote
+  const grouped = tools.some((t) => t.items && t.items.length)
+  const [sel, setSel] = React.useState(0)
+  const note = grouped ? toolNote : on >= 0 && tools[on] ? tools[on].name + (tools[on].note ? " — " + tools[on].note : "") : toolNote
+  const list = grouped ? (tools[sel] && tools[sel].items) || [] : skills
   return (
     <Sheet info={info}>
       <div className="mgn-skills">
         <div className="mgn-skills-top">
           <div>
             <Heading text={LB.skills} seed={12} />
+            {grouped ? (
+              <div className="mgn-cats" data-ink role="tablist" aria-label={LB.skills}>
+                {tools.map((t, i) => (
+                  <button
+                    key={i}
+                    role="tab"
+                    aria-selected={sel === i}
+                    aria-controls="mgn-skill-list"
+                    className="mgn-cat"
+                    style={{ "--cat": t.bg } as React.CSSProperties}
+                    onPointerEnter={(e) => { if (e.pointerType !== "touch") setSel(i) }}
+                    onFocus={() => setSel(i)}
+                    onClick={() => setSel(i)}
+                  >
+                    <span className="mgn-mk">
+                      {t.name}
+                      {sel === i && <PenMark kind="oval" seed={130 + i} padX={12} padY={7} />}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            ) : (
             <div className="mgn-tools" data-ink onPointerLeave={() => setOn(-1)}>
               {tools.map((t, i) => (
                 <button
@@ -1875,12 +1907,23 @@ function Skills({ info, tools, toolNote, intro, skills, books, booksNote }: {
               ))}
               <PenMark kind="oval" seed={13} padX={6} padY={6} />
             </div>
+            )}
             <div className="mgn-tool-note mgn-hand" aria-live="polite">
               <span key={on} className="mgn-note-swap">
                 {note}
               </span>
             </div>
           </div>
+          {grouped && tools[sel] && (
+            <div className="mgn-cat-panel" role="tabpanel">
+              <div className="mgn-cat-title mgn-hand" key={"t" + sel}>{tools[sel].name}</div>
+              <ul className="mgn-skill-list mgn-cat-list" id="mgn-skill-list" key={"g" + sel}>
+                {list.map((x, k) => (
+                  <li key={k}>{x}</li>
+                ))}
+              </ul>
+            </div>
+          )}
           {books.length > 0 && (
             <div className="mgn-books" data-ink>
               <BookStack books={books} />
@@ -1903,11 +1946,13 @@ function Skills({ info, tools, toolNote, intro, skills, books, booksNote }: {
               <span className="mgn-write">{LB.more}</span>
             </div>
           </div>
-          <ul className="mgn-skill-list" data-rise>
-            {skills.map((s, i) => (
-              <li key={i}>{s}</li>
-            ))}
-          </ul>
+          {!grouped && (
+            <ul className="mgn-skill-list" data-rise>
+              {skills.map((s, i) => (
+                <li key={i}>{s}</li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
     </Sheet>
