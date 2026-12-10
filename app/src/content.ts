@@ -38,9 +38,9 @@ const tr = {
   projectsNote: "ayrıntılar için bir projeye dokunun",
   factsNote: "CV'nin dışında",
   facts: [
-    { doodle: "sail", text: "Optimist yelkeni (D1, D2)" },
-    { doodle: "music", text: "Piyano" },
-    { doodle: "book", text: "Okumak" },
+    { doodle: "dumbbell", text: "2025'ten beri aktif olarak spor yapıyorum" },
+    { doodle: "music", text: "7 yaşımdan beri piyano çalıyorum" },
+    { doodle: "sail", text: "Yaklaşık 2 yıl yelken eğitimi aldım" },
   ] as MgnFact[],
   thanks: "Teşekkürler",
   letter: "Siteme göz attığınız için teşekkür ederim.\n\nProjelerim ya da deneyimim hakkında bir sorunuz olursa e-postayla yazabilirsiniz.",
@@ -52,11 +52,11 @@ const tr = {
   labels: {
     scroll: "kaydırın", education: "Eğitim", scan: "okutun", openCv: "CV'mi aç", languages: "Diller", skills: "Yetkinlikler",
     more: "tam liste CV'mde", projects: "Projeler.", openCase: "Projeyi aç:", challenge: "amaç:", caseLink: "kodu GitHub'da incele",
-    facts: "İlgi alanları", redraw: "yeniden çiz", touch: "İletişim:", copy: "Kopyala", copied: "kopyalandı!", top: "başa dön", close: "kapat ×",
+    facts: "Kısaca ben", redraw: "yeniden çiz", touch: "İletişim:", copy: "Kopyala", copied: "kopyalandı!", top: "başa dön", close: "kapat ×",
     contents: "İçindekiler", screen: "görsel", experience: "Deneyim", certs: "Sertifikalar", openCert: "PDF'i aç", tools: "Araçlar",
     photo: "fotoğraf", numLocale: "tr-TR",
     "sec.cover": "kapak", "sec.hello": "merhaba", "sec.education": "eğitim", "sec.experience": "deneyim", "sec.skills": "yetkinlikler",
-    "sec.projects": "projeler", "sec.cases": "projeler", "sec.certs": "sertifikalar", "sec.facts": "ilgi alanları", "sec.thanks": "teşekkürler",
+    "sec.projects": "projeler", "sec.cases": "projeler", "sec.certs": "sertifikalar", "sec.facts": "kısaca ben", "sec.thanks": "teşekkürler",
   } as MgnLabels,
   projects: [
     {
@@ -121,9 +121,9 @@ const en: typeof tr = {
   projectsNote: "tap a project for the details",
   factsNote: "off the CV",
   facts: [
-    { doodle: "sail", text: "Optimist sailing (D1, D2)" },
-    { doodle: "music", text: "Piano" },
-    { doodle: "book", text: "Reading" },
+    { doodle: "dumbbell", text: "I've been active in sports since 2025" },
+    { doodle: "music", text: "I've played the piano since I was 7" },
+    { doodle: "sail", text: "I trained in sailing for about two years" },
   ],
   thanks: "Thank you",
   letter: "Thank you for taking a look at my site.\n\nIf you have a question about my projects or experience, you can write to me by email.",
@@ -131,11 +131,11 @@ const en: typeof tr = {
   labels: {
     scroll: "scroll", education: "Education", scan: "scan me", openCv: "Open my CV", languages: "Languages", skills: "Skills",
     more: "the full list is in my CV", projects: "Projects.", openCase: "Open the project:", challenge: "goal:", caseLink: "view the code on GitHub",
-    facts: "Interests", redraw: "draw again", touch: "Get in touch:", copy: "Copy", copied: "copied!", top: "back to top", close: "close ×",
+    facts: "Fun facts", redraw: "draw again", touch: "Get in touch:", copy: "Copy", copied: "copied!", top: "back to top", close: "close ×",
     contents: "Contents", screen: "picture", experience: "Experience", certs: "Certificates", openCert: "Open the PDF", tools: "Tools",
     photo: "photo", numLocale: "en-US",
     "sec.cover": "cover", "sec.hello": "hello", "sec.education": "education", "sec.experience": "experience", "sec.skills": "skills",
-    "sec.projects": "projects", "sec.cases": "projects", "sec.certs": "certificates", "sec.facts": "interests", "sec.thanks": "thank you",
+    "sec.projects": "projects", "sec.cases": "projects", "sec.certs": "certificates", "sec.facts": "fun facts", "sec.thanks": "thank you",
   },
   projects: [
     {
