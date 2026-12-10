@@ -1004,6 +1004,11 @@ const CSS = `
   .mgn-portrait-img img,.mgn-tool,.mgn-card>button,.mgn-qr{transition:none}
 }
 /* additions for this site */
+.mgn-cvdl{margin-bottom:clamp(34px,4cqi,60px)}
+.mgn-cvbtn{display:inline-flex;align-items:center;gap:12px;font-family:var(--mgn-hand);font-size:clamp(24px,2.4cqi,34px);color:var(--mgn-pen);padding:10px 18px}
+.mgn-cvbtn>svg{width:.9em;height:.9em;fill:currentColor;flex:none}
+.mgn-lang .mgn-muted{white-space:nowrap}
+.mgn-cvbtn:hover{color:var(--fg)}
 .mgn-portrait{left:23%!important;width:54%!important}
 .mgn-portrait-img img{object-position:50% 50%}
 .mgn-avatar img{object-view-box:inset(36% 14% 38% 56%)}
@@ -1779,19 +1784,16 @@ function Education({ info, intro, education, cvUrl, cvNote, languages }: {
         </div>
         <div>
           {cvUrl && (
-            <div className="mgn-qr-wrap" data-ink>
-              <a className="mgn-qr" href={cvUrl} target="_blank" rel="noreferrer" aria-label={LB.openCv + ": " + cvUrl}>
-                <span className="mgn-qr-tag">
-                  <span className="mgn-write">{LB.scan}</span>
-                </span>
-                <QRCode text={cvUrl} />
-              </a>
-              <div className="mgn-cvnote mgn-hand">
-                <svg viewBox="0 0 90 60" className="mgn-ink" aria-hidden="true">
-                  <Arrow a={[84, 50]} b={[10, 16]} bend={-0.3} head={9} />
+            <div className="mgn-cvdl" data-ink>
+              <a className="mgn-cvbtn" href={cvUrl} download>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M11 3h2v10.17l3.59-3.58L18 11l-6 6-6-6 1.41-1.41L11 13.17V3zM5 19h14v2H5z" />
                 </svg>
-                <span className="mgn-write">{cvNote}</span>
-              </div>
+                <span className="mgn-mk">
+                  {cvNote}
+                  <PenMark kind="oval" seed={33} padX={16} padY={10} />
+                </span>
+              </a>
             </div>
           )}
           {languages.length > 0 && (

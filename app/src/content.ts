@@ -23,12 +23,14 @@ const tr = {
   bio: "Ben Eray. *Elektrik-elektronik mühendisiyim* ve Marmara Üniversitesi'nden Ocak 2027'de mezun oluyorum. Yapay zekâ, otonom sistemler, sinyal işleme ve elektronik tasarım ilgimi çeken konular. Bu sitede yaptıklarımı ve ilgimi çeken şeyleri paylaşıyorum.",
   education: [
     { title: "Elektrik-Elektronik Mühendisliği", place: "Marmara Üniversitesi, Teknoloji Fakültesi", period: "2022 – Ocak 2027", circled: true },
-    { title: "Not ortalaması 82,1 / 100", place: "Marmara Üniversitesi" },
+    { title: "Fen Bilimleri Anadolu Lisesi", place: "Okul birincisi olarak mezuniyet" },
+    { title: "18 Eylül Ortaokulu", place: "Okul birincisi olarak mezuniyet" },
   ] as MgnEducation[],
-  cvNote: "CV'm (PDF)",
+  cvNote: "CV'mi indir (PDF)",
   languages: [
     { name: "Türkçe", level: "ana dil", value: 1 },
-    { name: "İngilizce", level: "ileri", value: 0.8 },
+    { name: "İngilizce", level: "C1", value: 0.84 },
+    { name: "Fransızca", level: "A1", value: 0.17 },
   ] as MgnLanguage[],
   toolNote: "bir araca dokunun",
   toolNotes: ["Simulink ve Simscape ile birlikte", "PSD hattı ve kilidin masaüstü uygulaması", "bitirme projesindeki kilidin denetleyicisi", "PCB yerleşimi", "EKG sinyal modelleri", "trafo merkezi şemaları"],
@@ -102,12 +104,14 @@ const en: typeof tr = {
   bio: "I'm Eray. *I'm an electrical-electronics engineer*, graduating from Marmara University in January 2027. Artificial intelligence, autonomous systems, signal processing and electronic design are the topics I'm interested in. I use this site to share my work and the things that catch my interest.",
   education: [
     { title: "Electrical-Electronics Engineering", place: "Marmara University, Faculty of Technology", period: "2022 – January 2027", circled: true },
-    { title: "GPA 82.1 / 100", place: "Marmara University" },
+    { title: "Fen Bilimleri Anadolu Lisesi", place: "Graduated first in class" },
+    { title: "18 Eylül Ortaokulu", place: "Graduated first in class" },
   ],
-  cvNote: "my CV (PDF)",
+  cvNote: "Download my CV (PDF)",
   languages: [
     { name: "Turkish", level: "native", value: 1 },
-    { name: "English", level: "advanced", value: 0.8 },
+    { name: "English", level: "C1", value: 0.84 },
+    { name: "French", level: "A1", value: 0.17 },
   ],
   toolNote: "tap a tool",
   toolNotes: ["together with Simulink and Simscape", "the PSD pipeline and the lock's desktop app", "the controller in my graduation project", "PCB layout", "ECG signal models", "transformer substation schematics"],
@@ -197,7 +201,7 @@ export function content(lang: Lang) {
     projects: c.projects.map((p, i) => ({ ...p, ...LOOK[i] })) as MgnProject[],
     tools: TOOLS.map((t, i) => ({ ...t, note: c.toolNotes[i] })) as MgnTool[],
     certs: CERTS.map((x, i) => ({ title: x.title, org: x.org, when: c.certWhen[i], image: A + x.f + ".jpg", href: A + x.f + ".pdf" })) as MgnCert[],
-    cvUrl: "https://erayerdo.github.io" + CV,
+    cvUrl: CV,
     cv: CV,
   }
 }
