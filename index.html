@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eray · Portfolio</title>
-<meta name="claude:search" content="Sinematik bir kişisel portfolio sitesi: çalışmalar, projeler, sertifikalar, hakkımda ve iletişim bölümleri. Koyu kadife kırmızısı zemin, film şeridi biçiminde hareketli bir açılış görseli ve harf harf yukarı kayarak beliren büyük başlıklar. Sertifikalar bir filmin kapanış jeneriği gibi listelenir.">
+<title>Osman Eray Erdoğan · Portfolio</title>
+<meta name="claude:search" content="Elektrik-elektronik mühendisi Osman Eray Erdoğan'ın sinematik portfolio sitesi: deneyim, projeler, sertifikalar, indirilebilir CV ve iletişim. Koyu kadife kırmızısı zemin, film şeridi biçiminde hareketli bir açılış görseli ve harf harf yukarı kayarak beliren büyük başlıklar. Sertifikalar bir filmin kapanış jeneriği gibi listelenir.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;800&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
@@ -46,7 +46,7 @@ nav a:hover,nav a.on{color:var(--ink)}
 /* hero */
 .hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:4vw;
   padding:96px max(5vw,16px) 48px;position:relative}
-.hero h1{font-size:clamp(72px,15vw,220px);letter-spacing:-.01em}
+.hero h1{font-size:clamp(64px,9.5vw,150px);letter-spacing:-.01em}
 .hero .role{font:500 clamp(22px,2.6vw,34px)/1.15 "Big Shoulders Display",sans-serif;margin:18px 0 22px;color:var(--lead)}
 .hero .fig{position:relative;height:min(78vh,680px);min-height:340px}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -71,13 +71,19 @@ nav a:hover,nav a.on{color:var(--ink)}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px;margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
 .facts b{display:block;font:800 34px "Big Shoulders Display",sans-serif}
 @media(max-width:760px){.about{grid-template-columns:1fr}}
+.skills{display:grid;gap:14px;margin:32px 0 0}
+.skills dt{font:500 20px "Big Shoulders Display",sans-serif}
+.skills dd{margin:2px 0 0;color:var(--mute);font-size:15px}
+.works p{grid-column:2/4;margin:0;color:var(--mute);font-size:15px}
+@media(max-width:600px){.works p{grid-column:1}}
+.card .gh{font-size:14px;color:var(--lead)}
 
 /* works */
 .works{list-style:none;padding:0;margin:40px 0 0;border-top:1px solid var(--line)}
 .works li{border-bottom:1px solid var(--line)}
-.works a{display:grid;grid-template-columns:5em minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:22px 0;text-decoration:none;transition:padding .4s var(--ease)}
-.works a:hover{padding-left:12px}
-.works time{color:var(--mute);font-variant-numeric:tabular-nums}
+.works a,.works .row{display:grid;grid-template-columns:9.5em minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:22px 0;text-decoration:none;transition:padding .4s var(--ease)}
+
+.works time{color:var(--mute);font-variant-numeric:tabular-nums;font-size:14px}
 .works .k{color:var(--lead);font-size:14px;white-space:nowrap}
 .works h3{font-size:clamp(24px,3vw,34px)}
 @media(max-width:600px){.works a{grid-template-columns:1fr;gap:4px}}
@@ -86,7 +92,7 @@ nav a:hover,nav a.on{color:var(--ink)}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 28px}
 .filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(16px,2vw,28px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:clamp(16px,2vw,28px)}
 .card{position:relative;overflow:hidden;border-radius:4px;text-decoration:none;display:block}
 .card canvas{display:block;width:100%;aspect-ratio:16/10;transition:transform 1.2s var(--ease)}
 .card:hover canvas{transform:scale(1.05)}
@@ -124,9 +130,9 @@ footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:sp
 </head>
 <body>
 <header>
-  <a class="logo" href="#top">Eray</a>
+  <a class="logo" href="#top">Eray Erdoğan</a>
   <nav aria-label="Ana menü">
-    <a href="#hakkimda">Hakkımda</a><a href="#calismalar">Çalışmalar</a><a href="#projeler">Projeler</a><a href="#sertifikalar">Sertifikalar</a><a href="#iletisim">İletişim</a>
+    <a href="#hakkimda">Hakkımda</a><a href="#deneyim">Deneyim</a><a href="#projeler">Projeler</a><a href="#sertifikalar">Sertifikalar</a><a href="#iletisim">İletişim</a>
   </nav>
   <span class="tc" id="tc" aria-hidden="true">00:00:00:00</span>
 </header>
@@ -134,10 +140,10 @@ footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:sp
 <main id="top">
 <section class="hero">
   <div>
-    <h1 class="su" data-split>Eray</h1>
-    <p class="role su" data-split>Üretiyor, yazıyor, öğrenmeyi sürdürüyor.</p>
-    <p class="rise">Projelerimi, yazdıklarımı ve aldığım sertifikaları tek bir yerde topladım. Aşağı kaydırın, gerisi sahne sahne geliyor.</p>
-    <div class="cta rise"><a class="btn" href="#projeler">Projeleri gör</a><a class="btn ghost" href="#iletisim">Bana yaz</a></div>
+    <h1 class="su" data-split>Osman Eray Erdoğan</h1>
+    <p class="role su" data-split>Elektrik-elektronik mühendisi. Haberleşme, sinyal işleme ve gömülü sistemler.</p>
+    <p class="rise">Marmara Üniversitesi'nde son dönemimdeyim. Stajlarda ve projelerde sinyal işlemeden güç elektroniği testine, yapay zekâ araştırmasından PCB tasarımına uzanan işler yaptım. Hedefim uzay sektöründe çalışmak.</p>
+    <div class="cta rise"><a class="btn" href="#projeler">Projeleri gör</a><a class="btn ghost" href="assets/Osman-Eray-Erdogan-CV.pdf" download>CV'yi indir (PDF)</a></div>
   </div>
   <div class="fig" aria-hidden="true"><canvas id="strip"></canvas></div>
   <span class="scrollcue">Kaydırın</span>
@@ -147,22 +153,22 @@ footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:sp
   <div class="wrap about">
     <h2 class="su" data-split>Kısaca ben</h2>
     <div class="rise">
-      <p>Merhaba, ben Eray. Fikirleri çalışan işlere dönüştürmeyi seviyorum: bir proje taslağı, bir yazı ya da yarım kalmış bir deneme benim için hep bir sonraki sahnenin başlangıcı.</p>
-      <p>Bu sitede neler ürettiğimi, hangi konularda kendimi geliştirdiğimi ve şu sıralar neyle uğraştığımı bulabilirsiniz. Birlikte bir şey yapmak isterseniz sayfanın sonunda bana nasıl ulaşacağınızı yazdım.</p>
-      <p class="sub">Bu metin örnek içeriktir; kendi hikâyenizle birlikte yazacağız.</p>
+      <p>Merhaba, ben Eray. Marmara Üniversitesi Teknoloji Fakültesi'nde elektrik-elektronik mühendisliği okuyorum ve Ocak 2027'de mezun oluyorum. Asıl ilgi alanım elektronik haberleşme: bir sinyalin içinde neyin gizli olduğunu bulmak ve onu güvenilir şekilde bir yerden başka bir yere taşımak.</p>
+      <p>Huawei'de büyük dil modelleri üzerinde yapay zekâ araştırması yaptım, CRC Elektronik'te DC güç sistemlerini test ettim, şu anda Armtek Elektrik'te trafo merkezleri için EPLAN şemaları çiziyorum. Son projemde beş PSD kestirim yöntemini üç farklı sinyal türünde karşılaştırdım; bulgular hazırlanmakta olan bir makalenin temelini oluşturuyor.</p>
+      <p>İşin dışında Optimist yelkeni (D1 ve D2 seviyeleri), piyano ve kitaplar var.</p>
       <div class="facts">
+        <div><b>3</b>staj</div>
         <div><b id="nProj">0</b>proje</div>
-        <div><b id="nCert">0</b>sertifika</div>
-        <div><b id="nWork">0</b>yayın ve yazı</div>
+        <div><b>82,1</b>/100 not ortalaması</div>
       </div>
+      <dl class="skills" id="skills"></dl>
     </div>
   </div>
 </section>
 
-<section class="band" id="calismalar">
+<section class="band" id="deneyim">
   <div class="wrap">
-    <h2 class="su" data-split>Yayımladıklarım</h2>
-    <p class="sub rise">Yazılar, notlar ve paylaştığım çalışmalar. Örnek içerik.</p>
+    <h2 class="su" data-split>Deneyim</h2>
     <ul class="works" id="works"></ul>
   </div>
 </section>
@@ -172,14 +178,13 @@ footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:sp
     <h2 class="su" data-split>Projeler</h2>
     <div class="filters" id="filters" role="group" aria-label="Projeleri filtrele"></div>
     <div class="grid" id="grid"></div>
-    <p class="sub" style="margin-top:20px">Görseller ve projeler örnek içeriktir.</p>
   </div>
 </section>
 
 <section class="band credits" id="sertifikalar">
   <div class="wrap">
     <h2 class="su" data-split>Sertifikalar</h2>
-    <p class="sub rise" style="margin:0 auto">Kapanış jeneriği gibi: kimden, ne, ne zaman. Örnek içerik.</p>
+    <p class="sub rise" style="margin:0 auto">Kapanış jeneriği gibi: kimden, ne, ne zaman.</p>
     <ul class="roll" id="roll"></ul>
   </div>
 </section>
@@ -188,11 +193,12 @@ footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:sp
   <div class="wrap contact">
     <div>
       <h2 class="su" data-split>Bir sonraki sahne</h2>
-      <p class="rise">Bir proje, bir iş birliği ya da sadece merhaba. Formu doldurun ya da aşağıdaki adreslerden ulaşın.</p>
+      <p class="rise">Staj, iş, araştırma ya da bir proje fikri için yazabilirsiniz. Form, mesajınızı e-posta uygulamanızda hazır açar.</p>
       <ul class="links rise">
-        <li><a href="mailto:ornek@eposta.com">E-posta: ornek@eposta.com</a></li>
-        <li><a href="https://github.com/">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
+        <li><a href="mailto:smnryrdgn@gmail.com">E-posta: smnryrdgn@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/osmanerayy">LinkedIn: osmanerayy</a></li>
+        <li><a href="https://github.com/EraYeRdO">GitHub: EraYeRdO</a></li>
+        <li><a href="assets/Osman-Eray-Erdogan-CV.pdf" download>CV'yi indir (PDF)</a></li>
       </ul>
     </div>
     <form id="form" novalidate>
@@ -200,65 +206,84 @@ footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:sp
       <label>E-posta adresiniz<input id="fMail" name="email" type="email" autocomplete="email" required></label>
       <label>Mesajınız<textarea id="fMsg" name="msg" maxlength="1000" required></textarea></label>
       <p class="err" id="fErr" role="status"></p>
-      <div><button class="btn" type="submit">Mesajı hazırla</button></div>
+      <div><button class="btn" type="submit">E-postada aç</button></div>
     </form>
   </div>
 </section>
 </main>
 
-<footer><span>© 2026 Eray</span><a href="#top">Başa dön</a></footer>
+<footer><span>© 2026 Osman Eray Erdoğan · Ankara</span><a href="#top">Başa dön</a></footer>
 <canvas class="grain" id="grain" aria-hidden="true"></canvas>
 
 <script>
 {
 // ---------- İçerik: kendi bilgilerinizi buraya yazın ----------
 const works=[
-  {d:'2026-11',t:'Bir projeyi bitirmek üzerine notlar',k:'Yazı',u:'#'},
-  {d:'2026-09',t:'Öğrenirken tuttuğum günlük: ilk üç ay',k:'Blog',u:'#'},
-  {d:'2026-06',t:'Küçük bir aracın hikâyesi',k:'Vaka çalışması',u:'#'},
-  {d:'2026-03',t:'Sunum: fikirden prototipe',k:'Konuşma',u:'#'}];
+  {d:'2026 Eyl – bugün',t:'Armtek Elektrik',k:'Proje mühendisliği stajyeri',x:'Trafo merkezleri için müşteri gereksinimlerini EPLAN Electric P8 şemalarına ve projeye hazır tasarımlara dönüştürüyorum.'},
+  {d:'2025 Haz – Eyl',t:'CRC Elektronik',k:'Test mühendisliği stajyeri',x:'Dört farklı DC güç sistemi ünitesini osiloskop, multimetre ve DC güç kaynaklarıyla fonksiyon ve yük testlerinden geçirdim; aynı ünitelerin üretiminde güç bileşenlerini ve bağlantılarını doğruladım.'},
+  {d:'2024 Haz – Eyl',t:'Huawei Technologies',k:'Yapay zekâ araştırma stajyeri',x:'Eğitim veri setlerini hazırlayıp büyük dil modellerini beş farklı yöntemle eğittim; model çıktılarını açıklanabilir yapay zekâ (XAI) yöntemleriyle değerlendirip bulguları raporladım.'},
+  {d:'2023 Eki – 2025 Haz',t:'Marmara Üniversitesi EEM Öğrenci Komitesi',k:'Yönetim kurulu üyesi',x:'Bölüm etkinliklerini ve öğrenci faaliyetlerini akademisyenler ve arkadaşlarımla birlikte koordine ettim.'}];
 const projects=[
-  {t:'Proje Bir',d:'Bir problemi çözen kısa açıklama, bir cümle.',tags:['Web'],seed:3},
-  {t:'Proje İki',d:'Ne yaptığı ve sizin rolünüz, bir cümle.',tags:['Tasarım'],seed:7},
-  {t:'Proje Üç',d:'Kullanılan araçlar ve sonuç, bir cümle.',tags:['Web','Veri'],seed:11},
-  {t:'Proje Dört',d:'Öğrendiğiniz en önemli şey, bir cümle.',tags:['Veri'],seed:19},
-  {t:'Proje Beş',d:'Kısa açıklama, bir cümle.',tags:['Tasarım'],seed:23},
-  {t:'Proje Altı',d:'Kısa açıklama, bir cümle.',tags:['Web'],seed:29}];
+  {t:'Alanlar arası PSD kestirim hattı',d:'LMS uyarlamalı ön filtrelemenin PSD doğruluğunu her durumda artırmadığını gösterdim: beş kestirici (Periodogram, Welch, AR-Burg, MUSIC, LMS destekli Welch) QPSK-OFDM, EEG ve ses gürültüsü üzerinde karşılaştırıldı. Bulgular hazırlanan bir makalenin temeli.',tags:['Sinyal işleme','Haberleşme'],art:'spectrum',when:'2026',u:'https://github.com/EraYeRdO/signal-processing-psd-project'},
+  {t:'Tek kullanımlık şifreli akıllı kilit (bitirme projesi)',d:'ESP32 tabanlı, iki adımlı doğrulamalı bir kilit: tuş takımı, LCD, röle ve solenoid kilit. Tek kullanımlık kod (OTP) Python masaüstü uygulamasından USB ile ya da Kotlin ile yazılmış Android uygulamasından Bluetooth ile gönderiliyor.',tags:['Gömülü sistemler','Güvenlik'],art:'otp',when:'2026',u:'https://github.com/EraYeRdO/2fa-project'},
+  {t:'Kablosuz sağlık izleme cihazı',d:'Yaşlılar ve askeri personel için uzaktan izleme platformu. EKG sinyal modellerini LTSpice\'ta doğruladım; EKG, nabız, SpO₂ ve tansiyon verisini ileten devreleri tasarlayıp PCB\'yi Altium Designer\'da çizdim.',tags:['Donanım','Sinyal işleme'],art:'ecg',when:'2024–2025'}];
 const certs=[
-  {o:'Kurum adı',t:'Sertifika adı',y:'2026',u:'#'},
-  {o:'Platform adı',t:'Kurs ya da program adı',y:'2025',u:'#'},
-  {o:'Üniversite adı',t:'Eğitim programı',y:'2025',u:'#'},
-  {o:'Kurum adı',t:'Atölye katılımı',y:'2024',u:'#'}];
+  {o:'IBM SkillsBuild',t:'Introduction to Artificial Intelligence',y:'Aralık 2026',u:'assets/IBM-SkillsBuild-Intro-to-AI.pdf'}];
+const skills=[
+  ['Gömülü sistemler ve yazılım','ESP32, mikrodenetleyici programlama, seri/UART haberleşme, Python, Tkinter arayüzleri'],
+  ['Donanım ve güç elektroniği','Altium Designer, PCB ve devre tasarımı, güç elektroniği testleri, LTSpice, Proteus'],
+  ['Sinyal işleme ve yapay zekâ','MATLAB, Simulink, PSD kestirimi, LMS uyarlamalı filtreleme, EKG sinyal modelleme, LLM, açıklanabilir yapay zekâ'],
+  ['Elektrik tasarım araçları','AutoCAD, EPLAN Electric P8, DIALux evo'],
+  ['Diller','Türkçe (ana dil), İngilizce (ileri)']];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-$('works').innerHTML=works.map(w=>`<li><a href="${esc(w.u)}"><time>${esc(w.d)}</time><h3 class="su" data-split>${esc(w.t)}</h3><span class="k">${esc(w.k)}</span></a></li>`).join('');
-$('roll').innerHTML=certs.map(c=>`<li><span class="org">${esc(c.o)}</span><span class="t">${esc(c.t)}<small>${esc(c.y)} · <a href="${esc(c.u)}">belgeyi gör</a></small></span></li>`).join('');
-$('nProj').textContent=projects.length;$('nCert').textContent=certs.length;$('nWork').textContent=works.length;
+$('works').innerHTML=works.map(w=>`<li><div class="row"><time>${esc(w.d)}</time><h3 class="su" data-split>${esc(w.t)}</h3><span class="k">${esc(w.k)}</span><p>${esc(w.x)}</p></div></li>`).join('');
+$('skills').innerHTML=skills.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
+$('roll').innerHTML=certs.map(c=>`<li><span class="org">${esc(c.o)}</span><span class="t">${esc(c.t)}<small>${esc(c.y)} · <a href="${esc(c.u)}" target="_blank" rel="noopener">belgeyi gör</a></small></span></li>`).join('');
+$('nProj').textContent=projects.length;
 
 // ---------- Renk ----------
-const pal=['#5B1A24','#6FD3D9','#F4EBDD','#A89A8E','#2E0E15','#B5838D'];
 const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 
-// Bir "sahne" çiz: ufuk, güneş ve katmanlar
-function scene(ctx,x,y,w,h,seed){
-  const r=rnd(seed*9973+1);
-  const g=ctx.createLinearGradient(0,y,0,y+h);
-  g.addColorStop(0,pal[Math.floor(r()*2)*4]);g.addColorStop(1,pal[r()<.5?0:5]);
+// Alanın kendi görüntüleri: spektrum, tek kullanımlık kod, EKG
+const ARTS=['spectrum','otp','ecg'];
+function art(ctx,x,y,w,h,kind,ph){
+  const g=ctx.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'#2E0E15');g.addColorStop(1,'#5B1A24');
   ctx.fillStyle=g;ctx.fillRect(x,y,w,h);
   ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
-  ctx.fillStyle=r()<.5?pal[1]:pal[2];ctx.globalAlpha=.85;
-  ctx.beginPath();ctx.arc(x+w*(.2+r()*.6),y+h*(.25+r()*.3),h*(.12+r()*.15),0,7);ctx.fill();
-  ctx.globalAlpha=1;
-  for(let l=0;l<3;l++){
-    ctx.fillStyle=pal[[4,0,3][l]];ctx.globalAlpha=.55+l*.2;
-    ctx.beginPath();ctx.moveTo(x,y+h);
-    const base=y+h*(.55+l*.13);
-    for(let i=0;i<=6;i++)ctx.lineTo(x+w*i/6,base-r()*h*.18);
-    ctx.lineTo(x+w,y+h);ctx.fill();}
-  ctx.restore();ctx.globalAlpha=1;
+  ctx.strokeStyle='rgba(244,235,221,.08)';ctx.lineWidth=1;
+  for(let i=1;i<8;i++){ctx.beginPath();ctx.moveTo(x+w*i/8,y);ctx.lineTo(x+w*i/8,y+h);ctx.stroke()}
+  for(let i=1;i<5;i++){ctx.beginPath();ctx.moveTo(x,y+h*i/5);ctx.lineTo(x+w,y+h*i/5);ctx.stroke()}
+  if(kind==='spectrum'){
+    const r=rnd(42),N=64,bw=w/N;
+    for(let i=0;i<N;i++){
+      const f=i/N,peak=Math.exp(-((f-.3)**2)/.003)+.7*Math.exp(-((f-.62)**2)/.002);
+      const v=.12+.75*peak+.12*r()+.05*Math.sin(ph*2+i*.5);
+      ctx.fillStyle=peak>.3?'#6FD3D9':'rgba(244,235,221,.55)';
+      ctx.fillRect(x+i*bw+1,y+h*(.9-v*.75),bw-2,h*v*.75);}
+    ctx.strokeStyle='#F4EBDD';ctx.lineWidth=2;ctx.beginPath();
+    for(let i=0;i<=200;i++){const f=i/200,v=.15+.7*(Math.exp(-((f-.3)**2)/.004)+.7*Math.exp(-((f-.62)**2)/.003));ctx.lineTo(x+w*f,y+h*(.9-v*.75)-6)}
+    ctx.stroke();
+  }else if(kind==='otp'){
+    const code=String(Math.floor(((ph*0.2)|0)*7919+482913)%900000+100000);
+    const cw=w*.12,gap=w*.025,tot=cw*6+gap*5,x0=x+(w-tot)/2,yy=y+h*.32,ch=h*.36;
+    for(let i=0;i<6;i++){
+      ctx.fillStyle='rgba(244,235,221,.1)';ctx.fillRect(x0+i*(cw+gap),yy,cw,ch);
+      ctx.strokeStyle=i===5?'#6FD3D9':'rgba(244,235,221,.35)';ctx.lineWidth=2;ctx.strokeRect(x0+i*(cw+gap),yy,cw,ch);
+      ctx.fillStyle='#F4EBDD';ctx.font=`800 ${Math.round(ch*.7)}px "Big Shoulders Display",Impact,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText(code[i],x0+i*(cw+gap)+cw/2,yy+ch/2+2);}
+    const t=(ph*.2)%1;ctx.fillStyle='rgba(244,235,221,.2)';ctx.fillRect(x0,yy+ch+h*.08,tot,4);
+    ctx.fillStyle='#6FD3D9';ctx.fillRect(x0,yy+ch+h*.08,tot*(1-t),4);
+  }else{
+    ctx.strokeStyle='#6FD3D9';ctx.lineWidth=3;ctx.lineJoin='round';ctx.beginPath();
+    const beat=u=>{u=((u%1)+1)%1;if(u<.08)return Math.sin(u/.08*Math.PI)*.08;if(u>.18&&u<.2)return -(u-.18)/.02*.12;if(u>=.2&&u<.24)return -.12+(u-.2)/.04*.9;if(u>=.24&&u<.28)return .78-(u-.24)/.04*1.0;if(u>=.28&&u<.31)return -.22+(u-.28)/.03*.22;if(u>.42&&u<.56)return Math.sin((u-.42)/.14*Math.PI)*.16;return 0};
+    for(let i=0;i<=300;i++){const f=i/300;ctx.lineTo(x+w*f,y+h*.6-beat(f*2.2-ph*.3)*h*.45)}
+    ctx.stroke();
+  }
+  ctx.restore();
 }
 
 // ---------- Film şeridi ----------
@@ -277,7 +302,7 @@ function drawStrip(now){
   sc.fillStyle='#120407';sc.fillRect(-sw/2,-len/2,sw,len);
   for(let yy=-len/2-(fh+gap)+off,k=0;yy<len/2;yy+=fh+gap,k++){
     const idx=Math.floor((yy-off)/(fh+gap))+99;
-    scene(sc,-fw/2,yy,fw,fh,idx%7+1);
+    art(sc,-fw/2,yy,fw,fh,ARTS[idx%3],now/1000);
     sc.strokeStyle='rgba(244,235,221,.18)';sc.strokeRect(-fw/2+.5,yy+.5,fw-1,fh-1);
   }
   sc.fillStyle='#F4EBDD';sc.globalAlpha=.85;
@@ -298,8 +323,9 @@ let active='Tümü';
 function renderProjects(){
   $('filters').innerHTML=tags.map(t=>`<button type="button" aria-pressed="${t===active}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
   const list=projects.filter(p=>active==='Tümü'||p.tags.includes(active));
-  $('grid').innerHTML=list.map(p=>`<a class="card" href="#projeler"><canvas width="640" height="400" data-seed="${p.seed}" aria-hidden="true"></canvas><div class="meta"><span class="tags">${p.tags.map(esc).join(', ')}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></div></a>`).join('');
-  for(const c of $('grid').querySelectorAll('canvas'))scene(c.getContext('2d'),0,0,640,400,+c.dataset.seed);
+  $('grid').innerHTML=list.map(p=>{const tag=p.u?'a':'div',href=p.u?` href="${esc(p.u)}" target="_blank" rel="noopener"`:'';
+    return `<${tag} class="card"${href}><canvas width="640" height="400" data-art="${esc(p.art)}" aria-hidden="true"></canvas><div class="meta"><span class="tags">${esc(p.when)} · ${p.tags.map(esc).join(', ')}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${p.u?'<span class="gh">Kodu GitHub\'da incele</span>':''}</div></${tag}>`}).join('');
+  for(const c of $('grid').querySelectorAll('canvas'))art(c.getContext('2d'),0,0,640,400,c.dataset.art,0);
 }
 $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;active=b.dataset.t;renderProjects();$('filters').querySelector(`[data-t="${CSS.escape(active)}"]`).focus()});
 renderProjects();
@@ -365,7 +391,8 @@ $('form').addEventListener('submit',e=>{
   if(!/^\S+@\S+\.\S+$/.test(m))return err.textContent='Geçerli bir e-posta adresi yazın, örneğin ad@ornek.com.';
   if(t.length<10)return err.textContent='Mesajınız en az 10 karakter olsun.';
   err.classList.add('ok');
-  err.textContent='Mesajınız hazır. Gönderim henüz bağlı değil; şimdilik ornek@eposta.com adresine yazabilirsiniz.';
+  err.textContent='E-posta uygulamanız açılıyor. Açılmazsa smnryrdgn@gmail.com adresine doğrudan yazabilirsiniz.';
+  location.href='mailto:smnryrdgn@gmail.com?subject='+encodeURIComponent('Portfolio üzerinden: '+n)+'&body='+encodeURIComponent(t+'\n\n'+n+' · '+m);
 });
 }
 </script>
