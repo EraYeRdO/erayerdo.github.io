@@ -1008,6 +1008,18 @@ const CSS = `
   .mgn-portrait-img img,.mgn-tool,.mgn-card>button,.mgn-qr{transition:none}
 }
 /* additions for this site */
+.mgn-bgd{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.mgn-bgd-i{position:absolute;width:clamp(50px,7cqi,104px);height:auto;fill:none;stroke:var(--mgn-pen);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.22;overflow:visible}
+.mgn-bgd-i path{stroke-dasharray:1 1;stroke-dashoffset:1;animation:mgn-bgd 12s cubic-bezier(.5,0,.3,1) infinite both;animation-delay:var(--bgd-delay);animation-play-state:paused}
+.mgn-bgd[data-live] .mgn-bgd-i path{animation-play-state:running}
+.mgn-bgd-i[data-i="0"]{right:5%;bottom:5%;transform:rotate(-8deg)}
+.mgn-bgd-i[data-i="1"]{left:38%;bottom:3%;transform:rotate(7deg)}
+.mgn-bgd[data-slot="1"] .mgn-bgd-i[data-i="0"]{right:auto;left:4%;bottom:4%}
+.mgn-bgd[data-slot="1"] .mgn-bgd-i[data-i="1"]{left:auto;right:24%;bottom:3%}
+@keyframes mgn-bgd{0%{stroke-dashoffset:1}32%{stroke-dashoffset:0}62%{stroke-dashoffset:0}90%,100%{stroke-dashoffset:-1}}
+@media (prefers-reduced-motion:reduce){.mgn-bgd-i path{animation:none;stroke-dashoffset:0}}
+@container (max-width:520px){.mgn-bgd-i{width:48px;opacity:.16}}
+
 .mgn-fact-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 .mgn-form{max-width:1500px;margin:clamp(40px,6cqi,90px) auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,2.4cqi,34px) clamp(24px,4cqi,64px);padding-top:clamp(28px,3.4cqi,48px);border-top:1px solid var(--rule)}
 .mgn-form-title{grid-column:1/-1;font-size:clamp(24px,2.6cqi,38px);color:var(--mgn-pen)}
@@ -1611,8 +1623,53 @@ function Sheet({ info, className, flip, anchor, children }: { info: SheetInfo; c
     >
       {info.tone === "night" && <div className="mgn-sheet-bg" data-morph={info.morph ? "true" : undefined} />}
       <div className="mgn-grain" aria-hidden="true" />
+      <BgDoodles id={info.id} />
       {children}
     </section>
+  )
+}
+
+// faint, themed line drawings in a sheet's margins that a pen draws, holds and erases in a loop
+const BG_PATHS: { [k: string]: string[] } = {
+  cap: ["M4 24L32 12L60 24L32 36Z", "M16 30v12c0 4 8 8 16 8s16-4 16-8V30", "M60 24v16", "M60 40l-3 8h6z"],
+  laptop: ["M12 14h40v28H12z", "M4 46h56l-4 6H8z", "M28 49h8"],
+  chip: ["M18 18h28v28H18z", "M24 10v8M32 10v8M40 10v8M24 46v8M32 46v8M40 46v8M10 24h8M10 32h8M10 40h8M46 24h8M46 32h8M46 40h8"],
+  resistor: ["M2 32h14l3-8 6 16 6-16 6 16 6-16 3 8h14"],
+  bulb: ["M32 8a16 16 0 0 0-9 29c2 2 3 4 3 7h12c0-3 1-5 3-7a16 16 0 0 0-9-29z", "M26 50h12M28 56h8"],
+  cert: ["M10 10h44v32H10z", "M18 18h28M18 24h20", "M40 46a6 6 0 1 1-12 0a6 6 0 1 1 12 0", "M30 51l-3 9 7-4 7 4-3-9"],
+  envelope: ["M8 18h48v30H8z", "M8 18l24 18 24-18"],
+  scope: ["M6 10h52v40H6z", "M12 30c4-12 8-12 12 0s8 12 12 0 8-12 12 0", "M24 56h16M32 50v6"],
+}
+const BG_SET: { [k: string]: string[] } = {
+  hello: ["saturn", "star"], education: ["cap", "book"], experience: ["laptop", "chip"], skills: ["resistor", "bulb"],
+  projects: ["scope", "pencil"], case: ["sine", "chip"], certs: ["cert", "star"], facts: ["saturn", "star"], thanks: ["envelope", "plane"],
+}
+function bgPaths(k: string) {
+  return BG_PATHS[k] || TRAIT_DOODLES[k] || DOODLES[k] || []
+}
+function BgDoodles({ id }: { id: string }) {
+  const key = id.startsWith("case-") ? "case" : id
+  const set = BG_SET[key]
+  const ref = React.useRef(null as HTMLDivElement | null)
+  React.useEffect(() => {
+    const el = ref.current
+    if (!el || typeof IntersectionObserver === "undefined") return
+    const io = new IntersectionObserver(([e]) => el.toggleAttribute("data-live", e.isIntersecting), { threshold: 0.05 })
+    io.observe(el.parentElement || el)
+    return () => io.disconnect()
+  }, [])
+  if (!set) return null
+  const n = id.length + (id.charCodeAt(id.length - 1) || 0)
+  return (
+    <div className="mgn-bgd" ref={ref} aria-hidden="true" data-slot={n % 2}>
+      {set.map((k, i) => (
+        <svg key={k} viewBox="0 0 64 64" className="mgn-bgd-i" data-i={i} style={{ "--bgd-delay": -(i * 4.5 + (n % 3) * 1.5) + "s" } as React.CSSProperties}>
+          {bgPaths(k).map((d, j) => (
+            <path key={j} pathLength={1} d={d} />
+          ))}
+        </svg>
+      ))}
+    </div>
   )
 }
 
