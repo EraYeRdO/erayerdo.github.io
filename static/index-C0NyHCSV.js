@@ -285,7 +285,7 @@ I know it may be a leap to take a chance on me, but with the right guidance I be
 .mgn-form label{display:grid;gap:8px;font-size:clamp(13px,1.05cqi,15px);color:var(--muted)}
 .mgn-form-wide{grid-column:1/-1}
 .mgn-form input,.mgn-form textarea{font:inherit;font-size:clamp(15px,1.2cqi,18px);color:var(--fg);background:transparent;border:0;border-bottom:1px solid color-mix(in oklab,var(--fg) 35%,transparent);padding:8px 2px;border-radius:0;resize:vertical;outline:none}
-.mgn-form textarea{background-image:repeating-linear-gradient(transparent 0 calc(1.6em - 1px),var(--rule) calc(1.6em - 1px) 1.6em);line-height:1.6em;min-height:6.4em}
+.mgn-form textarea{line-height:1.6em;min-height:6.4em}
 .mgn-form input:focus,.mgn-form textarea:focus{border-bottom-color:var(--mgn-pen)}
 .mgn-form-foot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .mgn-form-err{margin:0;color:#c0392b;font-size:14px;min-height:1.2em}
