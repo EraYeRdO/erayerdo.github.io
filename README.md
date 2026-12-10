@@ -24,3 +24,7 @@ npm run build
 ```
 
 `npm run build` siteyi derleyip deponun köküne `index.html` ve `static/` olarak yazar. Ardından `main` dalına gönderilen her değişiklik GitHub Pages ile yaklaşık bir dakikada yayına çıkar.
+
+## Program simgeleri
+
+`assets/tools/` içindeki simgeler: LTspice, Proteus ve AutoCAD [Simple Icons](https://simpleicons.org) (CC0); MATLAB, Python ve Canva [Devicon](https://devicon.dev) (MIT); Word, Excel ve PowerPoint [vscode-icons](https://github.com/vscode-icons/vscode-icons) (MIT). Markalar sahiplerine aittir.

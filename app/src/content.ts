@@ -22,7 +22,7 @@ const tr = {
   greeting: "Merhaba.",
   bio: "Ben Eray. *Elektrik-elektronik mühendisiyim* ve Marmara Üniversitesi'nden Ocak 2027'de mezun oluyorum. Yapay zekâ, otonom sistemler, sinyal işleme ve elektronik tasarım ilgimi çeken konular. Bu sitede yaptıklarımı ve ilgimi çeken şeyleri paylaşıyorum.",
   education: [
-    { title: "Elektrik-Elektronik Mühendisliği", place: "Marmara Üniversitesi, Teknoloji Fakültesi", period: "2022 – Ocak 2027", circled: true },
+    { title: "Marmara Üniversitesi", place: "Elektrik-Elektronik Mühendisliği, Teknoloji Fakültesi", period: "2022 – Ocak 2027", circled: true },
     { title: "Fen Bilimleri Anadolu Lisesi", place: "Okul birincisi olarak mezuniyet" },
     { title: "18 Eylül Ortaokulu", place: "Okul birincisi olarak mezuniyet" },
   ] as MgnEducation[],
@@ -107,7 +107,7 @@ const en: typeof tr = {
   greeting: "Hello.",
   bio: "I'm Eray. *I'm an electrical-electronics engineer*, graduating from Marmara University in January 2027. Artificial intelligence, autonomous systems, signal processing and electronic design are the topics I'm interested in. I use this site to share my work and the things that catch my interest.",
   education: [
-    { title: "Electrical-Electronics Engineering", place: "Marmara University, Faculty of Technology", period: "2022 – January 2027", circled: true },
+    { title: "Marmara University", place: "Electrical-Electronics Engineering, Faculty of Technology", period: "2022 – January 2027", circled: true },
     { title: "Fen Bilimleri Anadolu Lisesi", place: "Graduated first in class" },
     { title: "18 Eylül Ortaokulu", place: "Graduated first in class" },
   ],
@@ -187,19 +187,24 @@ const LOOK = [
   { accent: "#c0703f", coverImage: P + "2fa-kod.png", images: [P + "2fa-tus.png", P + "2fa-kod.png", P + "2fa-sure.png"], screens: ["image", "image", "image"] },
   { accent: "#3f5f8f", coverImage: P + "saglik-ekg.png", images: [P + "saglik-veri.png", P + "saglik-ekg.png", P + "saglik-pcb.png"], screens: ["image", "image", "image"] },
 ]
-// one tile per program, in Eray's order: monogram, tile colour, letter colour
+const T = "/assets/tools/"
+// real app icons where a freely usable file exists; a monogram until the rest arrive
 const TOOLS: MgnTool[] = [
   { name: "Altium Designer", mark: "Ad", bg: "#a5915f", fg: "#fff" },
-  { name: "LTspice", mark: "Lt", bg: "#1f4e79", fg: "#fff" },
-  { name: "Proteus Professional", mark: "Pr", bg: "#4d7a3a", fg: "#fff" },
-  { name: "MATLAB", mark: "M", bg: "#0076a8", fg: "#fff" },
+  { name: "LTspice", mark: "", bg: "", fg: "", icon: T + "ltspice.svg" },
+  { name: "Proteus Professional", mark: "", bg: "", fg: "", icon: T + "proteus.svg" },
+  { name: "MATLAB", mark: "", bg: "", fg: "", icon: T + "matlab.svg" },
   { name: "Simulink", mark: "Sl", bg: "#d9622b", fg: "#fff" },
   { name: "Simscape", mark: "Ss", bg: "#3f8f6b", fg: "#fff" },
   { name: "DIALux", mark: "Dx", bg: "#f2b400", fg: "#2a2a2a" },
   { name: "DIALux evo", mark: "Ev", bg: "#c98a10", fg: "#fff" },
-  { name: "AutoCAD", mark: "A", bg: "#b8242f", fg: "#fff" },
+  { name: "AutoCAD", mark: "", bg: "", fg: "", icon: T + "autocad.svg" },
   { name: "EPLAN Electric P8", mark: "P8", bg: "#00305e", fg: "#fff" },
-  { name: "Python", mark: "Py", bg: "#306998", fg: "#ffd43b" },
+  { name: "Python", mark: "", bg: "", fg: "", icon: T + "python.svg" },
+  { name: "Microsoft Word", mark: "", bg: "", fg: "", icon: T + "word.svg" },
+  { name: "Microsoft Excel", mark: "", bg: "", fg: "", icon: T + "excel.svg" },
+  { name: "Microsoft PowerPoint", mark: "", bg: "", fg: "", icon: T + "powerpoint.svg" },
+  { name: "Canva", mark: "", bg: "", fg: "", icon: T + "canva.svg" },
 ]
 const CERTS = [
   { title: "MATLAB Onramp", org: "MathWorks", f: "MathWorks-MATLAB-Onramp" },

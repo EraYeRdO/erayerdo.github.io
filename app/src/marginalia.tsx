@@ -76,7 +76,7 @@ export type MgnProject = {
   slug?: string
 }
 
-export type MgnTool = { name: string; mark: string; bg: string; fg: string; note?: string; items?: string[] }
+export type MgnTool = { name: string; mark: string; bg: string; fg: string; note?: string; items?: string[]; icon?: string }
 export type MgnEducation = { title: string; place?: string; period?: string; circled?: boolean }
 export type MgnLanguage = { name: string; level: string; value: number }
 export type MgnFact = { doodle: MgnDoodle; text: string }
@@ -1028,6 +1028,9 @@ const CSS = `
 .mgn-stack-cell .mgn-tool{width:clamp(56px,5.4cqi,76px);font-size:clamp(18px,1.8cqi,25px)}
 .mgn-stack-cell:hover .mgn-tool{transform:translateY(-6px) rotate(-5deg)}
 .mgn-stack-name{font-size:clamp(14px,1.15cqi,17px);line-height:1.25;color:var(--fg);max-width:12ch;font-weight:400}
+.mgn-stack{grid-template-columns:repeat(5,minmax(0,1fr));max-width:980px}
+.mgn-tool-app{background:#fff}
+.mgn-tool-app img{width:64%;height:64%;object-fit:contain}
 .mgn-stack-intro{max-width:60ch;margin-top:18px}
 @container (max-width:520px){.mgn-stack{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 10px}.mgn-stack-name{font-size:13px}}
 
@@ -1894,9 +1897,15 @@ function Skills({ info, tools, intro, books, booksNote }: {
         <ul className="mgn-stack" data-ink>
           {tools.map((t, i) => (
             <li key={i} className="mgn-stack-cell" style={{ "--d": i } as React.CSSProperties}>
-              <span className="mgn-tool" style={{ background: t.bg, color: t.fg }} aria-hidden="true">
-                {t.mark === "figma" ? <FigmaMark /> : t.mark}
-              </span>
+              {t.icon ? (
+                <span className="mgn-tool mgn-tool-app" aria-hidden="true">
+                  <img src={t.icon} alt="" loading="lazy" decoding="async" />
+                </span>
+              ) : (
+                <span className="mgn-tool" style={{ background: t.bg, color: t.fg }} aria-hidden="true">
+                  {t.mark === "figma" ? <FigmaMark /> : t.mark}
+                </span>
+              )}
               <span className="mgn-stack-name">{t.name}</span>
             </li>
           ))}
