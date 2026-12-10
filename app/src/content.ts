@@ -54,11 +54,11 @@ const tr = {
     scroll: "kaydırın", education: "Eğitim", scan: "okutun", openCv: "CV'mi aç", languages: "Diller", skills: "Yetkinlikler",
     more: "tam liste CV'mde", projects: "Projeler.", openCase: "Projeyi aç:", challenge: "amaç:", caseLink: "kodu GitHub'da incele",
     formTitle: "Bana mesaj gönderin", formName: "Adınız soyadınız", formMail: "E-posta adresiniz", formMsg: "Mesajınız", formSend: "E-posta uygulamasında aç", formErr: "Lütfen tüm alanları doldurun ve geçerli bir e-posta adresi yazın.",
-    facts: "Kısaca ben", redraw: "yeniden çiz", touch: "İletişim:", copy: "Kopyala", copied: "kopyalandı!", top: "başa dön", close: "kapat ×",
+    facts: "Bir de şunlar var", redraw: "yeniden çiz", touch: "İletişim:", copy: "Kopyala", copied: "kopyalandı!", top: "başa dön", close: "kapat ×",
     contents: "İçindekiler", screen: "görsel", experience: "Deneyim", certs: "Sertifikalar", openCert: "PDF'i aç", tools: "Araçlar",
     photo: "fotoğraf", numLocale: "tr-TR",
     "sec.cover": "kapak", "sec.hello": "merhaba", "sec.education": "eğitim", "sec.experience": "deneyim", "sec.skills": "yetkinlikler",
-    "sec.projects": "projeler", "sec.cases": "projeler", "sec.certs": "sertifikalar", "sec.facts": "kısaca ben", "sec.thanks": "teşekkürler",
+    "sec.projects": "projeler", "sec.cases": "projeler", "sec.certs": "sertifikalar", "sec.facts": "bir de şunlar var", "sec.thanks": "teşekkürler",
   } as MgnLabels,
   projects: [
     {
@@ -204,6 +204,8 @@ const TOOLS: MgnTool[] = [
   { name: "Microsoft Excel", mark: "", bg: "", fg: "", icon: T + "excel.svg" },
   { name: "Microsoft PowerPoint", mark: "", bg: "", fg: "", icon: T + "powerpoint.svg" },
   { name: "Canva", mark: "", bg: "", fg: "", icon: T + "canva.svg" },
+  { name: "Adobe Photoshop", mark: "", bg: "", fg: "", icon: T + "photoshop.svg", fit: "full" },
+  { name: "Adobe Premiere Pro", mark: "", bg: "", fg: "", icon: T + "premiere.svg", fit: "full" },
 ]
 const CERTS = [
   { title: "MATLAB Onramp", org: "MathWorks", f: "MathWorks-MATLAB-Onramp" },

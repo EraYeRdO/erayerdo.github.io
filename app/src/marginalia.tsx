@@ -1028,7 +1028,7 @@ const CSS = `
 .mgn-stack-cell .mgn-tool{width:clamp(56px,5.4cqi,76px);font-size:clamp(18px,1.8cqi,25px)}
 .mgn-stack-cell:hover .mgn-tool{transform:translateY(-6px) rotate(-5deg)}
 .mgn-stack-name{font-size:clamp(14px,1.15cqi,17px);line-height:1.25;color:var(--fg);max-width:12ch;font-weight:400}
-.mgn-stack{grid-template-columns:repeat(5,minmax(0,1fr));max-width:980px}
+.mgn-stack{grid-template-columns:repeat(6,minmax(0,1fr));max-width:1100px}
 .mgn-tool-app{background:#fff}
 .mgn-tool-app img{width:64%;height:64%;object-fit:contain}
 .mgn-tool-app[data-fit=wide] img{width:86%}
