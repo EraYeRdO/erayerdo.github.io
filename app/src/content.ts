@@ -41,6 +41,7 @@ const tr = {
     { doodle: "dumbbell", text: "2025'ten beri aktif olarak spor yapıyorum" },
     { doodle: "music", text: "7 yaşımdan beri piyano çalıyorum" },
     { doodle: "sail", text: "Yaklaşık 2 yıl yelken eğitimi aldım" },
+    { doodle: "rocket", text: "Hayallerimden biri, ileride astronot olmak" },
   ] as MgnFact[],
   thanks: "Teşekkürler",
   letter: "Siteme göz attığınız için teşekkür ederim.\n\nProjelerim ya da deneyimim hakkında bir sorunuz olursa e-postayla yazabilirsiniz.",
@@ -52,6 +53,7 @@ const tr = {
   labels: {
     scroll: "kaydırın", education: "Eğitim", scan: "okutun", openCv: "CV'mi aç", languages: "Diller", skills: "Yetkinlikler",
     more: "tam liste CV'mde", projects: "Projeler.", openCase: "Projeyi aç:", challenge: "amaç:", caseLink: "kodu GitHub'da incele",
+    formTitle: "Bana mesaj gönderin", formName: "Adınız soyadınız", formMail: "E-posta adresiniz", formMsg: "Mesajınız", formSend: "E-posta uygulamasında aç", formErr: "Lütfen tüm alanları doldurun ve geçerli bir e-posta adresi yazın.",
     facts: "Kısaca ben", redraw: "yeniden çiz", touch: "İletişim:", copy: "Kopyala", copied: "kopyalandı!", top: "başa dön", close: "kapat ×",
     contents: "İçindekiler", screen: "görsel", experience: "Deneyim", certs: "Sertifikalar", openCert: "PDF'i aç", tools: "Araçlar",
     photo: "fotoğraf", numLocale: "tr-TR",
@@ -124,6 +126,7 @@ const en: typeof tr = {
     { doodle: "dumbbell", text: "I've been active in sports since 2025" },
     { doodle: "music", text: "I've played the piano since I was 7" },
     { doodle: "sail", text: "I trained in sailing for about two years" },
+    { doodle: "rocket", text: "One of my dreams is to become an astronaut" },
   ],
   thanks: "Thank you",
   letter: "Thank you for taking a look at my site.\n\nIf you have a question about my projects or experience, you can write to me by email.",
@@ -131,6 +134,7 @@ const en: typeof tr = {
   labels: {
     scroll: "scroll", education: "Education", scan: "scan me", openCv: "Open my CV", languages: "Languages", skills: "Skills",
     more: "the full list is in my CV", projects: "Projects.", openCase: "Open the project:", challenge: "goal:", caseLink: "view the code on GitHub",
+    formTitle: "Send me a message", formName: "Your full name", formMail: "Your email", formMsg: "Your message", formSend: "Open in my email app", formErr: "Please fill in every field and enter a valid email address.",
     facts: "Fun facts", redraw: "draw again", touch: "Get in touch:", copy: "Copy", copied: "copied!", top: "back to top", close: "close ×",
     contents: "Contents", screen: "picture", experience: "Experience", certs: "Certificates", openCert: "Open the PDF", tools: "Tools",
     photo: "photo", numLocale: "en-US",

@@ -37,7 +37,7 @@ import { MorphSVGPlugin } from "gsap/MorphSVGPlugin"
 export type MgnScreen = "cover" | "feed" | "detail" | "stats" | "image" | "chart"
 export type MgnDoodle =
   | "guitar" | "dumbbell" | "music" | "plane" | "coffee" | "camera"
-  | "plant" | "book" | "headphones" | "globe" | "cat" | "pencil" | "mountain" | "heart" | "sail"
+  | "plant" | "book" | "headphones" | "globe" | "cat" | "pencil" | "mountain" | "heart" | "sail" | "rocket"
 
 export type MgnProject = {
   name: string
@@ -148,6 +148,8 @@ const LB_DEFAULT: MgnLabels = {
   caseLink: "see the full case study", facts: "Fun Facts", redraw: "draw again", touch: "Get in touch:", copy: "Copy", copied: "copied!",
   top: "back to top", close: "close ×", contents: "Contents", screen: "screen", experience: "Experience", certs: "Certificates",
   openCert: "Open the PDF", tools: "Tools", photo: "photo",
+  formTitle: "Send me a message", formName: "Your name", formMail: "Your email", formMsg: "Your message",
+  formSend: "Open in my email app", formErr: "Please fill in every field with a valid email address.", formNote: "",
   "sec.cover": "cover", "sec.hello": "hello", "sec.education": "education", "sec.experience": "experience", "sec.skills": "skills",
   "sec.projects": "projects", "sec.cases": "case studies", "sec.certs": "certificates", "sec.facts": "fun facts", "sec.thanks": "thank you",
 }
@@ -1006,6 +1008,20 @@ const CSS = `
   .mgn-portrait-img img,.mgn-tool,.mgn-card>button,.mgn-qr{transition:none}
 }
 /* additions for this site */
+.mgn-fact-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.mgn-form{max-width:1500px;margin:clamp(40px,6cqi,90px) auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,2.4cqi,34px) clamp(24px,4cqi,64px);padding-top:clamp(28px,3.4cqi,48px);border-top:1px solid var(--rule)}
+.mgn-form-title{grid-column:1/-1;font-size:clamp(24px,2.6cqi,38px);color:var(--mgn-pen)}
+.mgn-form label{display:grid;gap:8px;font-size:clamp(13px,1.05cqi,15px);color:var(--muted)}
+.mgn-form-wide{grid-column:1/-1}
+.mgn-form input,.mgn-form textarea{font:inherit;font-size:clamp(15px,1.2cqi,18px);color:var(--fg);background:transparent;border:0;border-bottom:1px solid color-mix(in oklab,var(--fg) 35%,transparent);padding:8px 2px;border-radius:0;resize:vertical;outline:none}
+.mgn-form textarea{background-image:repeating-linear-gradient(transparent 0 calc(1.6em - 1px),var(--rule) calc(1.6em - 1px) 1.6em);line-height:1.6em;min-height:6.4em}
+.mgn-form input:focus,.mgn-form textarea:focus{border-bottom-color:var(--mgn-pen)}
+.mgn-form-foot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.mgn-form-err{margin:0;color:#c0392b;font-size:14px;min-height:1.2em}
+.mgn-form-note{margin:0;color:var(--muted);font-size:13px}
+.mgn-form-send{position:relative;font-size:clamp(15px,1.25cqi,18px);color:var(--fg);font-weight:400}
+@container (max-width:860px){.mgn-fact-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.mgn-form{grid-template-columns:minmax(0,1fr)}}
+
 .mgn-case-title.mgn-case-title-long{font-size:clamp(40px,5.6cqi,96px)}
 .mgn-stack{list-style:none;margin:clamp(30px,4cqi,60px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(104px,10cqi,150px),1fr));gap:clamp(26px,3cqi,44px) clamp(14px,2cqi,30px);max-width:1100px}
 .mgn-stack-cell{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
@@ -1187,6 +1203,7 @@ function Arrow({ a, b, bend = 0.2, head = 9 }: { a: Pt; b: Pt; bend?: number; he
 }
 
 const DOODLES: { [k: string]: string[] } = {
+  rocket: ["M32 6C41 14 43 27 40 42H24C21 27 23 14 32 6z", "M35.5 22a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0", "M24 31l-8 10v7l9-6", "M40 31l8 10v7l-9-6", "M28 46c0 5 4 9 4 13 0-4 4-8 4-13", "M53 8v7M49.5 11.5h7", "M11 16v5M8.5 18.5h5"],
   sail: ["M30 8L30 46", "M30 10C40 18 46 30 47 42L30 42", "M28 14C21 22 17 32 16 42L28 42", "M8 48h48l-6 8H14z", "M4 60c6-3 12-3 18 0s12 3 18 0 12-3 18 0"],
   guitar: [
     "M25 33c-7-2-13 3-13 10 0 8 7 13 14 13 7 0 11-5 12-10 1-4 4-5 6-8 3-4 1-9-3-10-4-1-6 1-8 3-2 2-3 4-8 2z",
@@ -2186,6 +2203,7 @@ function Thanks({ info, thanks, portrait, name, email, links, letter, signature,
           )}
         </div>
       </div>
+      {email && <ContactForm email={email} />}
       <footer className="mgn-foot">
         <span>
           {title} {year}
@@ -2201,6 +2219,31 @@ function Thanks({ info, thanks, portrait, name, email, links, letter, signature,
         </button>
       </footer>
     </Sheet>
+  )
+}
+
+function ContactForm({ email }: { email: string }) {
+  const [err, setErr] = React.useState("")
+  const send = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const f = new FormData(e.currentTarget)
+    const n = String(f.get("name") || "").trim(), m = String(f.get("email") || "").trim(), x = String(f.get("msg") || "").trim()
+    if (!n || !x || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) { setErr(LB.formErr); return }
+    setErr("")
+    location.href = "mailto:" + email + "?subject=" + encodeURIComponent("Portfolio: " + n) + "&body=" + encodeURIComponent(x + "\n\n" + n + " · " + m)
+  }
+  return (
+    <form className="mgn-form" onSubmit={send} noValidate data-rise>
+      <div className="mgn-form-title mgn-hand">{LB.formTitle}</div>
+      <label><span>{LB.formName}</span><input name="name" autoComplete="name" required /></label>
+      <label><span>{LB.formMail}</span><input name="email" type="email" autoComplete="email" required /></label>
+      <label className="mgn-form-wide"><span>{LB.formMsg}</span><textarea name="msg" rows={4} maxLength={1000} required /></label>
+      <div className="mgn-form-foot">
+        <p className="mgn-form-err" role="status">{err}</p>
+        {LB.formNote && <p className="mgn-form-note">{LB.formNote}</p>}
+        <button type="submit" className="mgn-cvbtn mgn-form-send">{LB.formSend}<PenMark kind="under" seed={83} padX={1} padY={5} /></button>
+      </div>
+    </form>
   )
 }
 
