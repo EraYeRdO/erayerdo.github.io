@@ -1004,6 +1004,9 @@ const CSS = `
   .mgn-portrait-img img,.mgn-tool,.mgn-card>button,.mgn-qr{transition:none}
 }
 /* additions for this site */
+.mgn-portrait{left:23%!important;width:54%!important}
+.mgn-portrait-img img{object-position:50% 50%}
+.mgn-avatar img{object-view-box:inset(36% 14% 38% 56%)}
 .mgn-bar-left{display:flex;align-items:center;gap:14px}
 .mgn-lang{display:inline-flex;gap:2px}
 .mgn-lang button{padding:3px 6px;border-radius:99px;letter-spacing:.06em;opacity:.55}

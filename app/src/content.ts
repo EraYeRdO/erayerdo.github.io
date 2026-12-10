@@ -7,7 +7,7 @@ const P = "/assets/projects/"
 const CV = "/assets/Osman-Eray-Erdogan-CV.pdf"
 
 // Fotoğraf hazır olunca assets/ klasörüne koyup yolunu buraya yazın, örneğin "/assets/eray.jpg".
-export const PORTRAIT = ""
+export const PORTRAIT = "/assets/eray.jpg"
 
 const ICON = {
   linkedin: "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z",
@@ -20,7 +20,7 @@ const tr = {
   docLabel: "Özgeçmiş",
   traits: ["yapay zekâ", "otonom sistemler", "sinyal işleme", "elektronik tasarım"],
   greeting: "Merhaba.",
-  bio: "Ben Eray. *Elektrik-elektronik mühendisiyim* ve Marmara Üniversitesi'nden Ocak 2027'de mezun oluyorum. [Yapay zekâ, otonom sistemler, sinyal işleme ve elektronik tasarım] ilgimi çeken konular. Bu sitede yaptıklarımı ve ilgimi çeken şeyleri paylaşıyorum.",
+  bio: "Ben Eray. *Elektrik-elektronik mühendisiyim* ve Marmara Üniversitesi'nden Ocak 2027'de mezun oluyorum. Yapay zekâ, otonom sistemler, sinyal işleme ve elektronik tasarım ilgimi çeken konular. Bu sitede yaptıklarımı ve ilgimi çeken şeyleri paylaşıyorum.",
   education: [
     { title: "Elektrik-Elektronik Mühendisliği", place: "Marmara Üniversitesi, Teknoloji Fakültesi", period: "2022 – Ocak 2027", circled: true },
     { title: "Not ortalaması 82,1 / 100", place: "Marmara Üniversitesi" },
@@ -99,7 +99,7 @@ const en: typeof tr = {
   docLabel: "Curriculum Vitae",
   traits: ["artificial intelligence", "autonomous systems", "signal processing", "electronic design"],
   greeting: "Hello.",
-  bio: "I'm Eray. *I'm an electrical-electronics engineer*, graduating from Marmara University in January 2027. [Artificial intelligence, autonomous systems, signal processing and electronic design] are the topics I'm interested in. I use this site to share my work and the things that catch my interest.",
+  bio: "I'm Eray. *I'm an electrical-electronics engineer*, graduating from Marmara University in January 2027. Artificial intelligence, autonomous systems, signal processing and electronic design are the topics I'm interested in. I use this site to share my work and the things that catch my interest.",
   education: [
     { title: "Electrical-Electronics Engineering", place: "Marmara University, Faculty of Technology", period: "2022 – January 2027", circled: true },
     { title: "GPA 82.1 / 100", place: "Marmara University" },
