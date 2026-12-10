@@ -18,9 +18,9 @@ const ICON = {
 const tr = {
   role: "Elektrik-elektronik mühendisi",
   docLabel: "Özgeçmiş",
-  traits: ["yapay zekâ", "otonom sistemler", "sinyal işleme", "elektronik tasarım"],
+  traits: ["yapay zekâ", "~star", "otonom sistemler", "evren", "~sine", "uzay", "~transistor", "simülasyon", "~neural", "algoritmalar", "~dragon", "sinyal işleme", "~saturn", "elektronik tasarım"],
   greeting: "Merhaba.",
-  bio: "Ben Eray, Marmara Üniversitesi'nden bir *elektrik-elektronik mühendisiyim*. Yapay zekâ, otonom sistemler, sinyal işleme ve elektronik tasarım ilgimi çeken konular. Bu sitede yaptıklarımı ve ilgimi çeken şeyleri paylaşıyorum.",
+  bio: "Ben Eray. Bir şeylerin nasıl çalıştığını merak ederek başlayan yolculuğum beni *mühendisliğe* getirdi. Şimdi makineleri, zekâyı, insanları ve içinde yaşadığımız evreni anlamaya çalışıyorum. Farklı disiplinler arasındaki bağlantıları keşfetmekten, yeni fikirler üzerine düşünmekten ve öğrendiklerimi somut bir şeylere dönüştürmekten keyif alıyorum.\n\nBu site ise bütün bu merakın, ürettiklerimin ve henüz cevabını bulamadığım soruların [dijital bir yansıması].",
   education: [
     { title: "Marmara Üniversitesi", place: "Elektrik-Elektronik Mühendisliği, Teknoloji Fakültesi", period: "2022\u00a0–\u00a02027", circled: true },
     { title: "Fen Bilimleri Anadolu Lisesi", place: "Okul birincisi olarak mezuniyet", period: "2018\u00a0–\u00a02022" },
@@ -103,9 +103,9 @@ const tr = {
 const en: typeof tr = {
   role: "Electrical-electronics engineer",
   docLabel: "Curriculum Vitae",
-  traits: ["artificial intelligence", "autonomous systems", "signal processing", "electronic design"],
+  traits: ["AI", "~star", "autonomous systems", "the universe", "~sine", "space", "~transistor", "simulation", "~neural", "algorithms", "~dragon", "signal processing", "~saturn", "electronic design"],
   greeting: "Hello.",
-  bio: "I'm Eray, *an electrical-electronics engineer* from Marmara University. Artificial intelligence, autonomous systems, signal processing and electronic design are the topics I'm interested in. I use this site to share my work and the things that catch my interest.",
+  bio: "I'm Eray. My journey began with curiosity about how things work, and it brought me to *engineering*. Now I'm trying to understand machines, intelligence, people and the universe we live in. I enjoy discovering connections between different disciplines, thinking about new ideas and turning what I learn into something tangible.\n\nThis site is a digital reflection of all that curiosity, of what I make and of [the questions I haven't answered yet].",
   education: [
     { title: "Marmara University", place: "Electrical-Electronics Engineering, Faculty of Technology", period: "2022\u00a0–\u00a02027", circled: true },
     { title: "Fen Bilimleri Anadolu Lisesi", place: "Graduated first in class", period: "2018\u00a0–\u00a02022" },

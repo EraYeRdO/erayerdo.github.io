@@ -829,7 +829,7 @@ const CSS = `
 .mgn-portrait-img{position:absolute;inset:0;overflow:hidden;border-radius:4px;background:color-mix(in oklab,var(--mgn-ink) 10%,var(--mgn-paper))}
 .mgn-portrait-img img{width:100%;height:100%;max-width:none;object-fit:cover;filter:grayscale(1) contrast(1.05);transform:scale(1.04);transition:filter .7s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .mgn-portrait:hover .mgn-portrait-img img{filter:grayscale(0) contrast(1);transform:scale(1.09)}
-.mgn-trait{position:absolute;transform:translate(-50%,-50%);font-size:clamp(17px,1.9cqi,27px);white-space:nowrap}
+.mgn-trait{position:absolute;transform:translate(-50%,-50%);font-size:clamp(14px,1.75cqi,25px);white-space:nowrap}
 .mgn-hello-copy .mgn-h2{font-size:clamp(64px,10.5cqi,180px)}
 .mgn-hello-copy .mgn-p{max-width:52ch;margin-top:clamp(18px,2.4cqi,34px);text-align:justify;hyphens:auto}
 
@@ -1754,13 +1754,36 @@ function Cover({ info, title, name, role, year, location, docLabel, inkTrail }: 
 }
 
 const TRAIT_SPOTS: { at: Pt; a: Pt; b: Pt; bend: number }[] = [
-  { at: [104, 40], a: [122, 60], b: [150, 94], bend: 0.22 },
-  { at: [398, 38], a: [380, 58], b: [352, 94], bend: -0.22 },
-  { at: [64, 226], a: [84, 248], b: [126, 262], bend: -0.3 },
-  { at: [438, 300], a: [418, 282], b: [374, 270], bend: -0.28 },
-  { at: [112, 488], a: [130, 468], b: [158, 438], bend: 0.25 },
-  { at: [392, 490], a: [372, 470], b: [342, 440], bend: -0.25 },
+  { at: [100, 36], a: [118, 56], b: [150, 86], bend: 0.22 },
+  { at: [250, 30], a: [250, 58], b: [248, 82], bend: 0.3 },
+  { at: [372, 36], a: [355, 56], b: [335, 86], bend: -0.22 },
+  { at: [56, 140], a: [64, 160], b: [106, 182], bend: -0.25 },
+  { at: [48, 232], a: [80, 238], b: [106, 252], bend: 0.2 },
+  { at: [56, 318], a: [72, 330], b: [106, 340], bend: -0.2 },
+  { at: [50, 404], a: [78, 398], b: [108, 382], bend: 0.25 },
+  { at: [446, 140], a: [436, 160], b: [394, 182], bend: 0.25 },
+  { at: [452, 232], a: [422, 238], b: [394, 252], bend: -0.2 },
+  { at: [444, 318], a: [428, 330], b: [394, 340], bend: 0.2 },
+  { at: [452, 404], a: [424, 398], b: [392, 382], bend: -0.25 },
+  { at: [108, 490], a: [126, 470], b: [156, 440], bend: 0.25 },
+  { at: [250, 496], a: [250, 468], b: [250, 442], bend: 0.3 },
+  { at: [384, 490], a: [366, 470], b: [342, 440], bend: -0.25 },
 ]
+
+// small drawings that can stand at the end of an arrow instead of a word: a trait written as "~name"
+const TRAIT_DOODLES: { [k: string]: string[] } = {
+  star: ["M32.0 11.0L37.3 25.7L52.9 26.2L40.6 35.8L44.9 50.8L32.0 42.0L19.1 50.8L23.4 35.8L11.1 26.2L26.7 25.7Z"],
+  sine: ["M4 32c5-16 9-16 14 0s9 16 14 0 9-16 14 0 9 16 14 0", "M2 32h60"],
+  saturn: ["M46 32a14 14 0 1 1-28 0a14 14 0 1 1 28 0", "M5.7 41.6a28 7 -20 1 0 52.6-19.2a28 7 -20 1 0-52.6 19.2"],
+  transistor: ["M54 32a22 22 0 1 1-44 0a22 22 0 1 1 44 0", "M2 32h20", "M22 20v24", "M22 26L38 16V4", "M22 38L38 48V60", "M30 47l8 1-4-7"],
+  neural: [
+    "M13 18a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0", "M13 46a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0",
+    "M35 10a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0", "M35 32a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0", "M35 54a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0",
+    "M58 32a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0",
+    "M13 17l15-6M13 19l15 12M13 20l15 31M13 44l15-31M13 45l15-12M13 47l15 6M35 11l16 19M35 32h16M35 53l16-19",
+  ],
+  dragon: ["M4 46L20 34L28 42L38 14L44 30L60 20L50 38L38 46L28 42", "M38 14L30 8", "M44 30L38 46", "M20 34L14 28L4 46", "M60 20L56 14L54 22"],
+}
 
 function Hello({ info, portrait, traits, greeting, bio, name }: {
   info: SheetInfo; portrait: string; traits: string[]; greeting: string; bio: string; name: string
@@ -1799,8 +1822,17 @@ function Hello({ info, portrait, traits, greeting, bio, name }: {
               {list.map((_, i) => (
                 <Arrow key={i} a={TRAIT_SPOTS[i].a} b={TRAIT_SPOTS[i].b} bend={TRAIT_SPOTS[i].bend} head={8} />
               ))}
+              {list.map((t, i) =>
+                t.startsWith("~") && TRAIT_DOODLES[t.slice(1)] ? (
+                  <g key={"d" + i} transform={`translate(${TRAIT_SPOTS[i].at[0] - 22} ${TRAIT_SPOTS[i].at[1] - 22}) scale(0.6875)`} style={{ strokeWidth: 2.4 }}>
+                    {TRAIT_DOODLES[t.slice(1)].map((d, k) => (
+                      <path key={k} className="mgn-draw" pathLength={1} d={d} />
+                    ))}
+                  </g>
+                ) : null,
+              )}
             </svg>
-            {list.map((t, i) => (
+            {list.map((t, i) => t.startsWith("~") ? null : (
               <span key={i} className="mgn-trait mgn-hand" style={{ left: TRAIT_SPOTS[i].at[0] / 5 + "%", top: TRAIT_SPOTS[i].at[1] / 5.2 + "%" }}>
                 <span className="mgn-write">{t}</span>
               </span>
@@ -1809,9 +1841,11 @@ function Hello({ info, portrait, traits, greeting, bio, name }: {
         </div>
         <div className="mgn-hello-copy">
           <Heading text={greeting} seed={10} />
-          <p className="mgn-p" data-ink>
-            <Marked text={bio} seed={100} />
-          </p>
+          {bio.split(/\n\n+/).map((para, k) => (
+            <p key={k} className="mgn-p" data-ink>
+              <Marked text={para} seed={100 + k * 10} />
+            </p>
+          ))}
         </div>
       </div>
     </Sheet>
