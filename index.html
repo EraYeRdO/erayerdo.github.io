@@ -131,6 +131,10 @@ dialog[open]{animation:dlg .5s var(--ease)}
 .roll .t{text-align:left;font:500 24px/1.2 "Big Shoulders Display",sans-serif}
 .roll .t small{display:block;font:400 14px Manrope,sans-serif;color:var(--mute);margin-top:2px}
 .roll a{color:var(--lead);font:400 14px Manrope,sans-serif}
+.roll li.shot{display:block;padding:8px 0 20px}
+.shot a{display:block;max-width:600px;margin:0 auto;padding:10px;background:#120407;border-radius:4px;box-shadow:0 24px 60px rgba(0,0,0,.35);transition:transform .5s var(--ease)}
+.shot a:hover{transform:translateY(-4px) rotate(-.4deg)}
+.shot img{display:block;width:100%;height:auto;border-radius:2px}
 @media(max-width:560px){.roll li{grid-template-columns:1fr;gap:2px;text-align:center}.roll .org,.roll .t{text-align:center}}
 
 /* contact */
@@ -278,7 +282,7 @@ const projects=[
    result:'Simülasyonla doğrulanmış sinyal modelleri ve dört farklı hayati veriyi iletmeye hazır bir PCB tasarımı.',
    tools:['LTSpice','Altium Designer','PCB tasarımı','Devre tasarımı']}];
 const certs=[
-  {o:'IBM SkillsBuild',t:'Introduction to Artificial Intelligence',y:'Aralık 2026',u:'assets/IBM-SkillsBuild-Intro-to-AI.pdf'}];
+  {o:'IBM SkillsBuild',t:'Introduction to Artificial Intelligence',y:'4 Aralık 2026 · 1 sa 15 dk',u:'assets/IBM-SkillsBuild-Intro-to-AI.pdf',img:'assets/IBM-SkillsBuild-Intro-to-AI.jpg'}];
 const skills=[
   ['Gömülü sistemler ve yazılım','ESP32, mikrodenetleyici programlama, seri/UART haberleşme, Python, Tkinter arayüzleri'],
   ['Donanım ve güç elektroniği','Altium Designer, PCB ve devre tasarımı, güç elektroniği testleri, LTSpice, Proteus'],
@@ -291,7 +295,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 $('works').innerHTML=works.map(w=>`<li><div class="row"><time>${esc(w.d)}</time><h3 class="su" data-split>${esc(w.t)}</h3><span class="k">${esc(w.k)}</span><p>${esc(w.x)}</p></div></li>`).join('');
 $('skills').innerHTML=skills.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
-$('roll').innerHTML=certs.map(c=>`<li><span class="org">${esc(c.o)}</span><span class="t">${esc(c.t)}<small>${esc(c.y)} · <a href="${esc(c.u)}" target="_blank" rel="noopener">belgeyi gör</a></small></span></li>`).join('');
+$('roll').innerHTML=certs.map(c=>`${c.img?`<li class="shot"><a href="${esc(c.u)}" target="_blank" rel="noopener" aria-label="${esc(c.t)} sertifikasını PDF olarak aç"><img src="${esc(c.img)}" alt="${esc(c.o)} ${esc(c.t)} tamamlama sertifikası" width="1200" height="741" loading="lazy"></a></li>`:''}<li><span class="org">${esc(c.o)}</span><span class="t">${esc(c.t)}<small>${esc(c.y)} · <a href="${esc(c.u)}" target="_blank" rel="noopener">PDF olarak aç</a></small></span></li>`).join('');
 $('nProj').textContent=projects.length;
 
 // ---------- Renk ----------
