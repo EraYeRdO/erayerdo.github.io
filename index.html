@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eray · Portfolio</title>
+<meta name="claude:search" content="Sinematik bir kişisel portfolio sitesi: çalışmalar, projeler, sertifikalar, hakkımda ve iletişim bölümleri. Koyu kadife kırmızısı zemin, film şeridi biçiminde hareketli bir açılış görseli ve harf harf yukarı kayarak beliren büyük başlıklar. Sertifikalar bir filmin kapanış jeneriği gibi listelenir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;800&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: kendinden emin, sakin; bir filmin açılış ve kapanış jeneriği gibi konuşan kişisel site.
+   IDEA: site bir film makarası: açılış jeneriği (hero), sahneler (projeler), kapanış jeneriği (sertifikalar).
+   PICTURE: çapraz akan bir film şeridi; her kare, üretilmiş soyut bir "sahne".
+   COLOUR and TYPE: kadife perde #22090E, perde kırmızısı #5B1A24, projektör ışığı #F4EBDD, gren #A89A8E, film kılavuzu camgöbeği #6FD3D9. Big Shoulders Display başlıklar, Manrope metin.
+   LAYOUT: tam ekran açılış, solda isim; altında soldan hizalı tek kolon bölümler, projeler kare ızgarası, jenerik ortalı. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#F6EEE9,#22090E);--band:light-dark(#EBDAD3,#2E0E15);--curtain:light-dark(#7A2433,#5B1A24);
+  --ink:light-dark(#2A0B11,#F4EBDD);--mute:light-dark(#6C5A55,#A89A8E);--lead:light-dark(#16747B,#6FD3D9);
+  --line:light-dark(#2A0B1122,#F4EBDD22);--ease:cubic-bezier(.2,.75,.1,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lead);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(40px,7vw,88px)}
+h3{font-size:28px;font-weight:500}
+p{max-width:64ch;margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,9vw,128px) max(5vw,16px)}
+.band.alt{background:var(--band)}
+.sub{color:var(--mute);font-size:15px}
+
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px);
+  background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(10px)}
+.logo{font:800 24px "Big Shoulders Display",sans-serif;text-decoration:none;margin-right:auto}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+nav a{text-decoration:none;font-size:15px;padding:10px 0;color:var(--mute)}
+nav a:hover,nav a.on{color:var(--ink)}
+.tc{font:500 15px "Big Shoulders Display",sans-serif;letter-spacing:.04em;color:var(--lead);font-variant-numeric:tabular-nums}
+@media(max-width:720px){.tc{display:none}nav{gap:4px 14px}}
+
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:4vw;
+  padding:96px max(5vw,16px) 48px;position:relative}
+.hero h1{font-size:clamp(72px,15vw,220px);letter-spacing:-.01em}
+.hero .role{font:500 clamp(22px,2.6vw,34px)/1.15 "Big Shoulders Display",sans-serif;margin:18px 0 22px;color:var(--lead)}
+.hero .fig{position:relative;height:min(78vh,680px);min-height:340px}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:600;
+  border:1px solid var(--ink);background:var(--ink);color:var(--bg);transition:transform .3s var(--ease)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{transform:translateY(-2px)}
+.scrollcue{position:absolute;left:max(5vw,16px);bottom:24px;font-size:14px;color:var(--mute)}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:88px}.hero .fig{height:46vh;order:2}.scrollcue{display:none}}
+
+/* slide up: harf harf, aşağıdan yukarı + opaklık (Kawai "Slide Up": 0.5s ease, 50ms aralık) */
+.su .w{display:inline-block;white-space:nowrap}
+.su .c{display:inline-block;opacity:0;transform:translateY(100%)}
+.su.in .c{animation:slideUp .5s ease forwards;animation-delay:calc(var(--i)*var(--st,50ms))}
+@keyframes slideUp{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
+.rise{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:.25s}
+.rise.in{opacity:1;transform:none}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:5vw;align-items:start}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px;margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+.facts b{display:block;font:800 34px "Big Shoulders Display",sans-serif}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+
+/* works */
+.works{list-style:none;padding:0;margin:40px 0 0;border-top:1px solid var(--line)}
+.works li{border-bottom:1px solid var(--line)}
+.works a{display:grid;grid-template-columns:5em minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:22px 0;text-decoration:none;transition:padding .4s var(--ease)}
+.works a:hover{padding-left:12px}
+.works time{color:var(--mute);font-variant-numeric:tabular-nums}
+.works .k{color:var(--lead);font-size:14px;white-space:nowrap}
+.works h3{font-size:clamp(24px,3vw,34px)}
+@media(max-width:600px){.works a{grid-template-columns:1fr;gap:4px}}
+
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 28px}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(16px,2vw,28px)}
+.card{position:relative;overflow:hidden;border-radius:4px;text-decoration:none;display:block}
+.card canvas{display:block;width:100%;aspect-ratio:16/10;transition:transform 1.2s var(--ease)}
+.card:hover canvas{transform:scale(1.05)}
+.card .meta{padding:14px 2px 4px}
+.card .meta p{color:var(--mute);font-size:15px;margin:4px 0 0}
+.card .tags{font-size:13px;color:var(--lead)}
+
+/* credits */
+.credits{text-align:center}
+.credits h2{margin-bottom:12px}
+.roll{list-style:none;padding:0;margin:48px auto 0;max-width:760px}
+.roll li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:12px 0;align-items:baseline}
+.roll .org{text-align:right;color:var(--mute);font-size:15px}
+.roll .t{text-align:left;font:500 24px/1.2 "Big Shoulders Display",sans-serif}
+.roll .t small{display:block;font:400 14px Manrope,sans-serif;color:var(--mute);margin-top:2px}
+.roll a{color:var(--lead);font:400 14px Manrope,sans-serif}
+@media(max-width:560px){.roll li{grid-template-columns:1fr;gap:2px;text-align:center}.roll .org,.roll .t{text-align:center}}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw}
+form{display:grid;gap:18px}
+label{display:grid;gap:6px;font-size:15px;color:var(--mute)}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--mute);padding:10px 0;min-height:44px;border-radius:0}
+input:focus,textarea:focus{outline:none;border-bottom-color:var(--lead)}
+textarea{min-height:120px;resize:vertical}
+.err{color:light-dark(#A3142B,#FF8C9B);font-size:14px;min-height:1.2em}
+.ok{color:var(--lead)}
+.links{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
+.links a{text-decoration:none;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.contact{grid-template-columns:1fr}}
+footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+.grain{pointer-events:none;position:fixed;inset:0;z-index:20;opacity:.07;mix-blend-mode:overlay}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.su .c,.rise{transform:none!important;opacity:1!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#top">Eray</a>
+  <nav aria-label="Ana menü">
+    <a href="#hakkimda">Hakkımda</a><a href="#calismalar">Çalışmalar</a><a href="#projeler">Projeler</a><a href="#sertifikalar">Sertifikalar</a><a href="#iletisim">İletişim</a>
+  </nav>
+  <span class="tc" id="tc" aria-hidden="true">00:00:00:00</span>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div>
+    <h1 class="su" data-split>Eray</h1>
+    <p class="role su" data-split>Üretiyor, yazıyor, öğrenmeyi sürdürüyor.</p>
+    <p class="rise">Projelerimi, yazdıklarımı ve aldığım sertifikaları tek bir yerde topladım. Aşağı kaydırın, gerisi sahne sahne geliyor.</p>
+    <div class="cta rise"><a class="btn" href="#projeler">Projeleri gör</a><a class="btn ghost" href="#iletisim">Bana yaz</a></div>
+  </div>
+  <div class="fig" aria-hidden="true"><canvas id="strip"></canvas></div>
+  <span class="scrollcue">Kaydırın</span>
+</section>
+
+<section class="band alt" id="hakkimda">
+  <div class="wrap about">
+    <h2 class="su" data-split>Kısaca ben</h2>
+    <div class="rise">
+      <p>Merhaba, ben Eray. Fikirleri çalışan işlere dönüştürmeyi seviyorum: bir proje taslağı, bir yazı ya da yarım kalmış bir deneme benim için hep bir sonraki sahnenin başlangıcı.</p>
+      <p>Bu sitede neler ürettiğimi, hangi konularda kendimi geliştirdiğimi ve şu sıralar neyle uğraştığımı bulabilirsiniz. Birlikte bir şey yapmak isterseniz sayfanın sonunda bana nasıl ulaşacağınızı yazdım.</p>
+      <p class="sub">Bu metin örnek içeriktir; kendi hikâyenizle birlikte yazacağız.</p>
+      <div class="facts">
+        <div><b id="nProj">0</b>proje</div>
+        <div><b id="nCert">0</b>sertifika</div>
+        <div><b id="nWork">0</b>yayın ve yazı</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="calismalar">
+  <div class="wrap">
+    <h2 class="su" data-split>Yayımladıklarım</h2>
+    <p class="sub rise">Yazılar, notlar ve paylaştığım çalışmalar. Örnek içerik.</p>
+    <ul class="works" id="works"></ul>
+  </div>
+</section>
+
+<section class="band alt" id="projeler">
+  <div class="wrap">
+    <h2 class="su" data-split>Projeler</h2>
+    <div class="filters" id="filters" role="group" aria-label="Projeleri filtrele"></div>
+    <div class="grid" id="grid"></div>
+    <p class="sub" style="margin-top:20px">Görseller ve projeler örnek içeriktir.</p>
+  </div>
+</section>
+
+<section class="band credits" id="sertifikalar">
+  <div class="wrap">
+    <h2 class="su" data-split>Sertifikalar</h2>
+    <p class="sub rise" style="margin:0 auto">Kapanış jeneriği gibi: kimden, ne, ne zaman. Örnek içerik.</p>
+    <ul class="roll" id="roll"></ul>
+  </div>
+</section>
+
+<section class="band alt" id="iletisim">
+  <div class="wrap contact">
+    <div>
+      <h2 class="su" data-split>Bir sonraki sahne</h2>
+      <p class="rise">Bir proje, bir iş birliği ya da sadece merhaba. Formu doldurun ya da aşağıdaki adreslerden ulaşın.</p>
+      <ul class="links rise">
+        <li><a href="mailto:ornek@eposta.com">E-posta: ornek@eposta.com</a></li>
+        <li><a href="https://github.com/">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
+      </ul>
+    </div>
+    <form id="form" novalidate>
+      <label>Adınız<input id="fName" name="name" autocomplete="name" required></label>
+      <label>E-posta adresiniz<input id="fMail" name="email" type="email" autocomplete="email" required></label>
+      <label>Mesajınız<textarea id="fMsg" name="msg" maxlength="1000" required></textarea></label>
+      <p class="err" id="fErr" role="status"></p>
+      <div><button class="btn" type="submit">Mesajı hazırla</button></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><span>© 2026 Eray</span><a href="#top">Başa dön</a></footer>
+<canvas class="grain" id="grain" aria-hidden="true"></canvas>
+
+<script>
+{
+// ---------- İçerik: kendi bilgilerinizi buraya yazın ----------
+const works=[
+  {d:'2026-11',t:'Bir projeyi bitirmek üzerine notlar',k:'Yazı',u:'#'},
+  {d:'2026-09',t:'Öğrenirken tuttuğum günlük: ilk üç ay',k:'Blog',u:'#'},
+  {d:'2026-06',t:'Küçük bir aracın hikâyesi',k:'Vaka çalışması',u:'#'},
+  {d:'2026-03',t:'Sunum: fikirden prototipe',k:'Konuşma',u:'#'}];
+const projects=[
+  {t:'Proje Bir',d:'Bir problemi çözen kısa açıklama, bir cümle.',tags:['Web'],seed:3},
+  {t:'Proje İki',d:'Ne yaptığı ve sizin rolünüz, bir cümle.',tags:['Tasarım'],seed:7},
+  {t:'Proje Üç',d:'Kullanılan araçlar ve sonuç, bir cümle.',tags:['Web','Veri'],seed:11},
+  {t:'Proje Dört',d:'Öğrendiğiniz en önemli şey, bir cümle.',tags:['Veri'],seed:19},
+  {t:'Proje Beş',d:'Kısa açıklama, bir cümle.',tags:['Tasarım'],seed:23},
+  {t:'Proje Altı',d:'Kısa açıklama, bir cümle.',tags:['Web'],seed:29}];
+const certs=[
+  {o:'Kurum adı',t:'Sertifika adı',y:'2026',u:'#'},
+  {o:'Platform adı',t:'Kurs ya da program adı',y:'2025',u:'#'},
+  {o:'Üniversite adı',t:'Eğitim programı',y:'2025',u:'#'},
+  {o:'Kurum adı',t:'Atölye katılımı',y:'2024',u:'#'}];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+$('works').innerHTML=works.map(w=>`<li><a href="${esc(w.u)}"><time>${esc(w.d)}</time><h3 class="su" data-split>${esc(w.t)}</h3><span class="k">${esc(w.k)}</span></a></li>`).join('');
+$('roll').innerHTML=certs.map(c=>`<li><span class="org">${esc(c.o)}</span><span class="t">${esc(c.t)}<small>${esc(c.y)} · <a href="${esc(c.u)}">belgeyi gör</a></small></span></li>`).join('');
+$('nProj').textContent=projects.length;$('nCert').textContent=certs.length;$('nWork').textContent=works.length;
+
+// ---------- Renk ----------
+const pal=['#5B1A24','#6FD3D9','#F4EBDD','#A89A8E','#2E0E15','#B5838D'];
+const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+
+// Bir "sahne" çiz: ufuk, güneş ve katmanlar
+function scene(ctx,x,y,w,h,seed){
+  const r=rnd(seed*9973+1);
+  const g=ctx.createLinearGradient(0,y,0,y+h);
+  g.addColorStop(0,pal[Math.floor(r()*2)*4]);g.addColorStop(1,pal[r()<.5?0:5]);
+  ctx.fillStyle=g;ctx.fillRect(x,y,w,h);
+  ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
+  ctx.fillStyle=r()<.5?pal[1]:pal[2];ctx.globalAlpha=.85;
+  ctx.beginPath();ctx.arc(x+w*(.2+r()*.6),y+h*(.25+r()*.3),h*(.12+r()*.15),0,7);ctx.fill();
+  ctx.globalAlpha=1;
+  for(let l=0;l<3;l++){
+    ctx.fillStyle=pal[[4,0,3][l]];ctx.globalAlpha=.55+l*.2;
+    ctx.beginPath();ctx.moveTo(x,y+h);
+    const base=y+h*(.55+l*.13);
+    for(let i=0;i<=6;i++)ctx.lineTo(x+w*i/6,base-r()*h*.18);
+    ctx.lineTo(x+w,y+h);ctx.fill();}
+  ctx.restore();ctx.globalAlpha=1;
+}
+
+// ---------- Film şeridi ----------
+const strip=$('strip'),sc=strip.getContext('2d');
+let t0=performance.now(),scrollY0=0;
+function drawStrip(now){
+  const W=strip.clientWidth,H=strip.clientHeight,dpr=Math.min(devicePixelRatio,2);
+  if(strip.width!==W*dpr){strip.width=W*dpr;strip.height=H*dpr}
+  sc.setTransform(dpr,0,0,dpr,0,0);sc.clearRect(0,0,W,H);
+  const fw=Math.min(W*.62,360),fh=fw*.66,sw=fw+44,gap=14;
+  const off=reduce?0:((now-t0)*.03+scrollY0*.4)%(fh+gap);
+  sc.save();sc.translate(W/2,H/2);sc.rotate(-.18);
+  const len=Math.hypot(W,H)+fh*2;
+  // gölge ve şerit
+  sc.fillStyle='rgba(0,0,0,.35)';sc.fillRect(-sw/2+10,-len/2+14,sw,len);
+  sc.fillStyle='#120407';sc.fillRect(-sw/2,-len/2,sw,len);
+  for(let yy=-len/2-(fh+gap)+off,k=0;yy<len/2;yy+=fh+gap,k++){
+    const idx=Math.floor((yy-off)/(fh+gap))+99;
+    scene(sc,-fw/2,yy,fw,fh,idx%7+1);
+    sc.strokeStyle='rgba(244,235,221,.18)';sc.strokeRect(-fw/2+.5,yy+.5,fw-1,fh-1);
+  }
+  sc.fillStyle='#F4EBDD';sc.globalAlpha=.85;
+  const hole=(fh+gap)/5;
+  for(let yy=-len/2+(off%hole)-hole;yy<len/2;yy+=hole){
+    sc.fillRect(-sw/2+7,yy,9,hole*.45);sc.fillRect(sw/2-16,yy,9,hole*.45);}
+  sc.globalAlpha=1;
+  // kenar ışığı
+  sc.fillStyle='rgba(111,211,217,.5)';sc.fillRect(sw/2-1,-len/2,1,len);
+  sc.restore();
+  if(!reduce)requestAnimationFrame(drawStrip);
+}
+requestAnimationFrame(drawStrip);
+
+// ---------- Proje kartları ----------
+const tags=['Tümü',...new Set(projects.flatMap(p=>p.tags))];
+let active='Tümü';
+function renderProjects(){
+  $('filters').innerHTML=tags.map(t=>`<button type="button" aria-pressed="${t===active}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+  const list=projects.filter(p=>active==='Tümü'||p.tags.includes(active));
+  $('grid').innerHTML=list.map(p=>`<a class="card" href="#projeler"><canvas width="640" height="400" data-seed="${p.seed}" aria-hidden="true"></canvas><div class="meta"><span class="tags">${p.tags.map(esc).join(', ')}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></div></a>`).join('');
+  for(const c of $('grid').querySelectorAll('canvas'))scene(c.getContext('2d'),0,0,640,400,+c.dataset.seed);
+}
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;active=b.dataset.t;renderProjects();$('filters').querySelector(`[data-t="${CSS.escape(active)}"]`).focus()});
+renderProjects();
+
+// ---------- Slide up: her harfi ayrı span'a sar, kelimeler bölünmesin ----------
+function split(el){
+  let i=0;
+  const total=el.textContent.replace(/\s/g,'').length;
+  el.style.setProperty('--st',Math.min(50,Math.round(1400/Math.max(total,1)))+'ms'); // uzun satırlar 1.4 sn'yi geçmesin
+  const walk=n=>{
+    for(const c of [...n.childNodes]){
+      if(c.nodeType===3){
+        const frag=document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(part=>{
+          if(!part)return;
+          if(/^\s+$/.test(part)){frag.append(' ');return}
+          const w=document.createElement('span');w.className='w';w.setAttribute('aria-hidden','true');
+          for(const ch of part){const s=document.createElement('span');s.className='c';s.textContent=ch;s.style.setProperty('--i',i++);w.append(s)}
+          frag.append(w);});
+        c.replaceWith(frag);
+      }else if(c.nodeType===1)walk(c);}
+  };
+  const label=el.textContent.trim();
+  walk(el);
+  const sr=document.createElement('span');sr.textContent=label;sr.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)';
+  el.append(sr);
+}
+document.querySelectorAll('[data-split]').forEach(split);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.su,.rise').forEach(el=>io.observe(el));
+
+// ---------- Zaman kodu ve aktif menü ----------
+const secs=[...document.querySelectorAll('main section[id]')];
+const navLinks=[...document.querySelectorAll('nav a')];
+function onScroll(){
+  scrollY0=scrollY;
+  const max=document.documentElement.scrollHeight-innerHeight||1;
+  const f=Math.round(scrollY/max*24*60*24);
+  const p=n=>String(n).padStart(2,'0');
+  $('tc').textContent=`${p(Math.floor(f/86400))}:${p(Math.floor(f/1440)%60)}:${p(Math.floor(f/24)%60)}:${p(f%24)}`;
+  let cur='';for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id;
+  navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// ---------- Film greni ----------
+const gr=$('grain'),gx=gr.getContext('2d');
+gr.width=gr.height=160;
+function grain(){
+  const d=gx.createImageData(160,160);
+  for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}
+  gx.putImageData(d,0,0);
+}
+gr.style.width='100%';gr.style.height='100%';gr.style.imageRendering='pixelated';
+grain();if(!reduce)setInterval(grain,90);
+
+// ---------- Form ----------
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('fName').value.trim(),m=$('fMail').value.trim(),t=$('fMsg').value.trim(),err=$('fErr');
+  err.classList.remove('ok');
+  if(!n)return err.textContent='Adınızı yazın.';
+  if(!/^\S+@\S+\.\S+$/.test(m))return err.textContent='Geçerli bir e-posta adresi yazın, örneğin ad@ornek.com.';
+  if(t.length<10)return err.textContent='Mesajınız en az 10 karakter olsun.';
+  err.classList.add('ok');
+  err.textContent='Mesajınız hazır. Gönderim henüz bağlı değil; şimdilik ornek@eposta.com adresine yazabilirsiniz.';
+});
+}
+</script>
+</body>
+</html>
