@@ -1857,10 +1857,39 @@ function Hello({ info, portrait, traits, greeting, bio, name }: {
   }
   const leave = () => gsap.to([layer.current, pic.current], { x: 0, y: 0, duration: 1, ease: "power3.out", overwrite: "auto" })
   const list = traits.slice(0, TRAIT_SPOTS.length)
+  // after the intro: one item at a time is erased by the pen and drawn again, round the photo
+  const wrap = React.useRef(null as HTMLDivElement | null)
+  React.useEffect(() => {
+    const el = wrap.current
+    if (!el || reducedMotion() || typeof IntersectionObserver === "undefined") return
+    let seen = false, k = 0, timer = 0
+    const order = list.map((_, i) => i)
+    const step = () => {
+      if (seen) {
+        const i = order[k++ % order.length]
+        const items = el.querySelectorAll(`[data-t="${i}"]`)
+        const paths: Element[] = []
+        const words: Element[] = []
+        items.forEach((n) => (n.tagName === "SPAN" ? words.push(n) : paths.push(...Array.from(n.querySelectorAll("path")))))
+        const tl = gsap.timeline()
+        tl.to(paths, { strokeDashoffset: -1, duration: 0.9, ease: "power1.in", stagger: 0.12 }, 0)
+        tl.to(words, { clipPath: "inset(0 0 0 100%)", duration: 0.8, ease: "power1.in" }, 0)
+        tl.set(paths, { strokeDashoffset: 1 }, 1.6)
+        tl.set(words, { clipPath: "inset(0 100% 0 0)" }, 1.6)
+        tl.to(words, { clipPath: "inset(0 0% 0 0)", duration: 1.1, ease: "power1.inOut" }, 1.7)
+        tl.to(paths, { strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut", stagger: 0.18 }, 1.7)
+      }
+      timer = window.setTimeout(step, 2600)
+    }
+    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting }, { threshold: 0.35 })
+    io.observe(el)
+    timer = window.setTimeout(step, 5000)
+    return () => { io.disconnect(); window.clearTimeout(timer) }
+  }, [list.join("|")])
   return (
     <Sheet info={info}>
       <div className="mgn-two">
-        <div className="mgn-traits" data-ink onPointerMove={move} onPointerLeave={leave}>
+        <div className="mgn-traits" data-ink ref={wrap} onPointerMove={move} onPointerLeave={leave}>
           <div className="mgn-portrait" ref={pic}>
             <div className="mgn-portrait-img">
               {portrait ? (
@@ -1877,11 +1906,13 @@ function Hello({ info, portrait, traits, greeting, bio, name }: {
           <div ref={layer} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
             <svg viewBox="0 0 500 520" className="mgn-ink" aria-hidden="true" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
               {list.map((_, i) => (
-                <Arrow key={i} a={TRAIT_SPOTS[i].a} b={TRAIT_SPOTS[i].b} bend={TRAIT_SPOTS[i].bend} head={8} />
+                <g key={i} data-t={i}>
+                  <Arrow a={TRAIT_SPOTS[i].a} b={TRAIT_SPOTS[i].b} bend={TRAIT_SPOTS[i].bend} head={8} />
+                </g>
               ))}
               {list.map((t, i) =>
                 t.startsWith("~") && TRAIT_DOODLES[t.slice(1)] ? (
-                  <g key={"d" + i} transform={`translate(${TRAIT_SPOTS[i].at[0] - 22} ${TRAIT_SPOTS[i].at[1] - 22}) scale(0.6875)`} style={{ strokeWidth: 2.4 }}>
+                  <g key={"d" + i} data-t={i} transform={`translate(${TRAIT_SPOTS[i].at[0] - 22} ${TRAIT_SPOTS[i].at[1] - 22}) scale(0.6875)`} style={{ strokeWidth: 2.4 }}>
                     {TRAIT_DOODLES[t.slice(1)].map((d, k) => (
                       <path key={k} className="mgn-draw" pathLength={1} d={d} />
                     ))}
@@ -1890,7 +1921,7 @@ function Hello({ info, portrait, traits, greeting, bio, name }: {
               )}
             </svg>
             {list.map((t, i) => t.startsWith("~") ? null : (
-              <span key={i} className="mgn-trait mgn-hand" style={{ left: TRAIT_SPOTS[i].at[0] / 5 + "%", top: TRAIT_SPOTS[i].at[1] / 5.2 + "%" }}>
+              <span key={i} data-t={i} className="mgn-trait mgn-hand" style={{ left: TRAIT_SPOTS[i].at[0] / 5 + "%", top: TRAIT_SPOTS[i].at[1] / 5.2 + "%" }}>
                 <span className="mgn-write">{t}</span>
               </span>
             ))}
@@ -2493,6 +2524,31 @@ export default function MarginaliaPortfolioTemplate(props: MarginaliaPortfolioTe
     else push(s, s, LB["sec." + s] || s, "paper")
   }
   const animKey = sheets.map((s) => s.info.id + s.info.tone).join("|") + "|" + traits.length + "|" + facts.length + "|" + (props.labels ? props.labels.education : "")
+  // elsewhere, now and then, the pen redraws one mark that is on screen: slow, one at a time
+  React.useEffect(() => {
+    const root = rootRef.current
+    if (!root || reducedMotion()) return
+    let timer = 0
+    const tick = () => {
+      const vh = window.innerHeight
+      const marks = Array.from(root.querySelectorAll("svg.mgn-mark, svg.mgn-ink")).filter((m) => {
+        if (m.closest(".mgn-traits, .mgn-bgd, button, a")) return false
+        const r = m.getBoundingClientRect()
+        return r.width > 0 && r.bottom > vh * 0.1 && r.top < vh * 0.9
+      })
+      if (marks.length) {
+        const m = marks[Math.floor(Math.random() * marks.length)]
+        const paths = m.querySelectorAll("path")
+        const tl = gsap.timeline()
+        tl.to(paths, { strokeDashoffset: -1, duration: 0.8, ease: "power1.in" })
+        tl.set(paths, { strokeDashoffset: 1 }, "+=0.5")
+        tl.to(paths, { strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut" })
+      }
+      timer = window.setTimeout(tick, 5500)
+    }
+    timer = window.setTimeout(tick, 7000)
+    return () => window.clearTimeout(timer)
+  }, [])
 
   const jump = React.useCallback((id: string) => {
     const el = rootRef.current && (rootRef.current.querySelector('[data-sheet="' + id + '"]') as HTMLElement | null)
