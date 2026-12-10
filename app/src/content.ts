@@ -36,7 +36,7 @@ const tr = {
   toolNotes: ["Simulink ve Simscape ile birlikte", "PSD hattı ve kilidin masaüstü uygulaması", "bitirme projesindeki kilidin denetleyicisi", "PCB yerleşimi", "EKG sinyal modelleri", "trafo merkezi şemaları"],
   skillsIntro: "Gömülü sistemler, donanım ve güç elektroniği, sinyal işleme ve yapay zekâ, elektrik tasarım araçları.",
   skills: ["ESP32", "Mikrodenetleyici programlama", "Seri / UART haberleşme", "Python, Tkinter", "Altium Designer", "PCB ve devre tasarımı", "Güç elektroniği testleri", "LTSpice, Proteus", "MATLAB, Simulink", "PSD kestirimi", "LMS uyarlamalı filtreleme", "EKG sinyal modelleme", "LLM, açıklanabilir yapay zekâ", "AutoCAD, EPLAN Electric P8, DIALux evo"],
-  projectsNote: "ayrıntılar için bir telefona dokunun",
+  projectsNote: "ayrıntılar için bir projeye dokunun",
   factsNote: "CV'nin dışında",
   facts: [
     { doodle: "sail", text: "Optimist yelkeni (D1, D2)" },
@@ -67,6 +67,7 @@ const tr = {
       points: ["Periodogram, Welch, AR-Burg, MUSIC ve LMS destekli Welch", "QPSK-OFDM sinyali, EEG (Bonn veri seti) ve ses gürültüsü", "MSE, spektral varyans ve entropi, hesaplama süresi, PAPR ve diğer ölçütler", "Python ile tek çalıştırmada Excel/CSV raporları ve ısı haritaları"],
       stats: [{ value: 5, label: "kestirici" }, { value: 3, label: "veri türü" }, { value: 1000, label: "EEG sinyali" }],
       tools: ["Python", "NumPy", "SciPy", "pandas", "scikit-learn", "Matplotlib", "openpyxl", "MATLAB"],
+      captions: ["Ortalama MSE: klasik yöntemler ve LMS", "Spektrum (çizim)", "Ses gürültüsü spektrogramları"],
       tag: "makale hazırlanıyor", href: "https://github.com/EraYeRdO/signal-processing-psd-project",
     },
     {
@@ -76,6 +77,7 @@ const tr = {
       points: ["Donanım: ESP32, 4x4 tuş takımı, 16x2 I2C LCD, röle, 12 V solenoid kilit, LED'ler ve buzzer", "Python masaüstü uygulaması kodu kriptografik rastgele sayı üreteciyle üretip USB seri bağlantıyla gönderiyor", "Kotlin ile yazılmış Android uygulaması aynı kodu Bluetooth üzerinden gönderiyor", "ESP32 kodun süresini izliyor, tuş takımından gireni doğruluyor ve kilidi röleyle açıyor"],
       stats: [{ value: 6, label: "haneli kod" }, { value: 30, suffix: " sn", label: "geçerlilik" }, { value: 2, label: "istemci" }],
       tools: ["ESP32", "Arduino (C++)", "Python", "Tkinter", "Kotlin", "Android", "Bluetooth SPP", "UART"],
+      captions: ["LCD ekran ve 4x4 tuş takımı (çizim)", "6 haneli tek kullanımlık kod (çizim)", "Kodun 30 saniyelik ömrü (çizim)"],
       tag: "bitirme projesi", href: "https://github.com/EraYeRdO/2fa-project",
     },
     {
@@ -85,6 +87,7 @@ const tr = {
       points: ["EKG sinyal modellerini LTSpice'ta simüle ederek doğruladım", "EKG, nabız, SpO₂ ve tansiyon verisini ileten devreleri tasarladım", "PCB yerleşimini Altium Designer'da çizdim"],
       stats: [{ value: 4, label: "hayati veri türü" }],
       tools: ["LTSpice", "Altium Designer", "PCB", "Devre tasarımı"],
+      captions: ["İletilen dört hayati veri (çizim)", "EKG sinyali (çizim)", "PCB (çizim)"],
       tag: "ekip projesi",
     },
   ],
@@ -117,7 +120,7 @@ const en: typeof tr = {
   toolNotes: ["together with Simulink and Simscape", "the PSD pipeline and the lock's desktop app", "the controller in my graduation project", "PCB layout", "ECG signal models", "transformer substation schematics"],
   skillsIntro: "Embedded systems, hardware and power electronics, signal processing and AI, electrical design tools.",
   skills: ["ESP32", "Microcontroller programming", "Serial / UART communication", "Python, Tkinter", "Altium Designer", "PCB and circuit design", "Power electronics testing", "LTSpice, Proteus", "MATLAB, Simulink", "PSD estimation", "LMS adaptive filtering", "ECG signal modelling", "LLMs, explainable AI", "AutoCAD, EPLAN Electric P8, DIALux evo"],
-  projectsNote: "tap a phone for the details",
+  projectsNote: "tap a project for the details",
   factsNote: "off the CV",
   facts: [
     { doodle: "sail", text: "Optimist sailing (D1, D2)" },
@@ -144,6 +147,7 @@ const en: typeof tr = {
       points: ["Periodogram, Welch, AR-Burg, MUSIC and LMS-enhanced Welch", "A QPSK-OFDM signal, EEG (Bonn dataset) and audio noise", "MSE, spectral variance and entropy, computation time, PAPR and more", "Excel/CSV reports and heatmaps from a single Python run"],
       stats: [{ value: 5, label: "estimators" }, { value: 3, label: "kinds of data" }, { value: 1000, label: "EEG signals" }],
       tools: ["Python", "NumPy", "SciPy", "pandas", "scikit-learn", "Matplotlib", "openpyxl", "MATLAB"],
+      captions: ["Mean MSE: classical methods vs LMS", "Spectrum (illustration)", "Audio noise spectrograms"],
       tag: "paper in preparation", href: "https://github.com/EraYeRdO/signal-processing-psd-project",
     },
     {
@@ -153,6 +157,7 @@ const en: typeof tr = {
       points: ["Hardware: ESP32, 4x4 keypad, 16x2 I2C LCD, relay, 12 V solenoid lock, LEDs and a buzzer", "A Python desktop app generates the code with a cryptographic random number generator and sends it over USB serial", "An Android app written in Kotlin sends the same code over Bluetooth", "The ESP32 tracks the code's lifetime, checks the code typed on the keypad and opens the lock through the relay"],
       stats: [{ value: 6, label: "digit code" }, { value: 30, suffix: " s", label: "lifetime" }, { value: 2, label: "clients" }],
       tools: ["ESP32", "Arduino (C++)", "Python", "Tkinter", "Kotlin", "Android", "Bluetooth SPP", "UART"],
+      captions: ["LCD and 4x4 keypad (illustration)", "6-digit one-time code (illustration)", "The code's 30-second lifetime (illustration)"],
       tag: "graduation project", href: "https://github.com/EraYeRdO/2fa-project",
     },
     {
@@ -162,6 +167,7 @@ const en: typeof tr = {
       points: ["I validated ECG signal models by simulating them in LTSpice", "I designed circuits that carry ECG, heart rate, SpO₂ and blood pressure data", "I laid out the PCB in Altium Designer"],
       stats: [{ value: 4, label: "kinds of vital-sign data" }],
       tools: ["LTSpice", "Altium Designer", "PCB", "Circuit design"],
+      captions: ["The four vital signs it carries (illustration)", "ECG signal (illustration)", "PCB (illustration)"],
       tag: "team project",
     },
   ],

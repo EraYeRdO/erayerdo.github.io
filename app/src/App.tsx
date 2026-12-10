@@ -46,7 +46,7 @@ export default function App() {
   }, [])
 
   const langSwitch = (
-    <span className="mgn-lang" role="group" aria-label="Dil / Language">
+    <span className="mgn-langsw" role="group" aria-label="Dil / Language">
       {(["tr", "en"] as Lang[]).map((l) => (
         <button key={l} aria-pressed={lang === l} onClick={() => setLang(l)}>
           {l.toUpperCase()}

@@ -67,8 +67,10 @@ export type MgnProject = {
   href?: string
   /** Short bullet points under the summary. */
   points?: string[]
-  /** Picture for the phone on the Projects sheet. */
+  /** Picture for the Projects sheet. */
   coverImage?: string
+  /** Handwritten captions under each picture on the case sheet. */
+  captions?: string[]
   tools?: string[]
   /** Anchor id for deep links. */
   slug?: string
@@ -1004,6 +1006,23 @@ const CSS = `
   .mgn-portrait-img img,.mgn-tool,.mgn-card>button,.mgn-qr{transition:none}
 }
 /* additions for this site */
+.mgn-lang{grid-template-columns:8em auto 1fr!important}
+.mgn-lvl{font-size:clamp(20px,1.9cqi,26px);padding:0 .25em;justify-self:start}
+.mgn-print{margin:0;background:#fbfaf7;padding:clamp(6px,.7cqi,10px) clamp(6px,.7cqi,10px) clamp(8px,.9cqi,14px);box-shadow:0 1px 0 rgba(0,0,0,.06),0 22px 40px -22px rgba(0,0,0,.55),0 8px 14px -10px rgba(0,0,0,.3);position:relative}
+.mgn-print::before{content:"";position:absolute;left:50%;top:-10px;width:30%;height:20px;transform:translateX(-50%) rotate(-2deg);background:color-mix(in oklab,var(--mgn-pen) 22%,rgba(255,255,255,.55));opacity:.85}
+.mgn-print-img{display:block;aspect-ratio:3/2;overflow:hidden;background:#111}
+.mgn-print-img[data-chart=true]{background:#fff}
+.mgn-print-img img{width:100%;height:100%;object-fit:cover}
+.mgn-print-img[data-chart=true] img{object-fit:contain}
+.mgn-print figcaption{font-size:clamp(17px,1.5cqi,22px);color:#3b3b40;margin-top:8px;text-align:center;line-height:1.1}
+.mgn-card{width:clamp(150px,24cqi,380px)!important}
+.mgn-card>button{border-radius:0!important;text-align:left}
+.mgn-card-k{display:block;margin-top:10px;font-size:12px;letter-spacing:.06em;color:var(--muted)}
+.mgn-trio{aspect-ratio:1/1.15!important;max-width:680px!important}
+.mgn-trio-p[data-slot="0"]{left:0!important;top:0!important;width:56%!important}
+.mgn-trio-p[data-slot="1"]{left:auto!important;right:0!important;top:30%!important;width:56%!important}
+.mgn-trio-p[data-slot="2"]{left:6%!important;right:auto!important;top:62%!important;width:54%!important}
+@container (max-width:860px){.mgn-card{width:min(78cqi,420px)!important}.mgn-row{flex-direction:column;flex-wrap:nowrap!important;gap:28px!important}.mgn-deal{height:auto!important}.mgn-deal-stage{position:relative!important;height:auto!important}}
 .mgn-cvdl{margin-bottom:clamp(34px,4cqi,60px)}
 .mgn-cvbtn{display:inline-flex;align-items:center;gap:12px;font-family:var(--mgn-hand);font-size:clamp(24px,2.4cqi,34px);color:var(--mgn-pen);padding:10px 18px}
 .mgn-cvbtn>svg{width:.9em;height:.9em;fill:currentColor;flex:none}
@@ -1013,9 +1032,9 @@ const CSS = `
 .mgn-portrait-img img{object-position:50% 50%}
 .mgn-avatar img{object-view-box:inset(36% 14% 38% 56%)}
 .mgn-bar-left{display:flex;align-items:center;gap:14px}
-.mgn-lang{display:inline-flex;gap:2px}
-.mgn-lang button{padding:3px 6px;border-radius:99px;letter-spacing:.06em;opacity:.55}
-.mgn-lang button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.mgn-langsw{display:inline-flex;gap:2px}
+.mgn-langsw button{padding:3px 6px;border-radius:99px;letter-spacing:.06em;opacity:.55}
+.mgn-langsw button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:4px}
 .mgn-portrait-empty{position:absolute;inset:0;display:grid;place-items:center;background:repeating-linear-gradient(135deg,transparent 0 10px,color-mix(in oklab,var(--mgn-ink) 6%,transparent) 10px 11px)}
 .mgn-portrait-empty span{font-size:clamp(22px,2.2cqi,32px);opacity:.8}
 .mgn-points{margin:clamp(14px,1.8cqi,24px) 0 0;padding-left:1.1em;max-width:52ch;display:grid;gap:6px;font-size:clamp(13px,1cqi,15px);line-height:1.6;color:var(--fg)}
@@ -1504,6 +1523,17 @@ function Phone({ p, kind, shift = 0 }: { p: MgnProject; kind: MgnScreen; shift?:
   )
 }
 
+function Print({ src, caption, chart }: { src: string; caption?: string; chart?: boolean }) {
+  return (
+    <figure className="mgn-print">
+      <span className="mgn-print-img" data-chart={chart ? "true" : undefined}>
+        <img src={src} alt={caption || ""} loading="lazy" decoding="async" />
+      </span>
+      {caption && <figcaption className="mgn-hand">{caption}</figcaption>}
+    </figure>
+  )
+}
+
 function TiltPhone({ slot, p, kind }: { slot: number; p: MgnProject; kind: MgnScreen }) {
   const inner = React.useRef(null as HTMLDivElement | null)
   const move = (e: React.PointerEvent) => {
@@ -1519,7 +1549,7 @@ function TiltPhone({ slot, p, kind }: { slot: number; p: MgnProject; kind: MgnSc
   return (
     <div className="mgn-trio-p" data-slot={slot} data-depth={[0.7, 1, 0.4][slot]}>
       <div className="mgn-tilt" ref={inner} onPointerMove={move} onPointerLeave={leave}>
-        <Phone p={p} kind={kind} shift={slot} />
+        <Print src={p.images[slot % Math.max(1, p.images.length)] || ""} caption={p.captions ? p.captions[slot] : undefined} chart={kind === "chart"} />
       </div>
     </div>
   )
@@ -1802,11 +1832,10 @@ function Education({ info, intro, education, cvUrl, cvNote, languages }: {
               {languages.map((l, i) => (
                 <div className="mgn-lang" key={i}>
                   <b>{l.name}</b>
-                  <span className="mgn-muted">{l.level}</span>
-                  <svg viewBox="0 0 200 16" preserveAspectRatio="none" aria-label={l.name + ": " + Math.round(clamp(l.value, 0, 1) * 100) + "%"} role="img">
-                    <path d="M2 9H198" style={{ stroke: "var(--rule)", strokeWidth: 1.2, fill: "none" }} />
-                    <path className="mgn-draw" pathLength={1} d={handLine(2, 2 + 196 * clamp(l.value, 0.02, 1), 8.5, 40 + i)} style={{ stroke: "var(--mgn-pen)", strokeWidth: 2.4, fill: "none", strokeLinecap: "round" }} />
-                  </svg>
+                  <span className="mgn-lvl mgn-hand mgn-mk">
+                    {l.level}
+                    <PenMark kind="oval" seed={40 + i} padX={10} padY={5} />
+                  </span>
                 </div>
               ))}
             </div>
@@ -1912,7 +1941,8 @@ function Deal({ info, projects, note, onOpen }: { info: SheetInfo; projects: Mgn
                 </span>
               )}
               <button onClick={() => onOpen(i)} aria-label={LB.openCase + " " + p.name}>
-                <Phone p={p} kind="cover" />
+                <Print src={p.coverImage || p.images[0] || ""} />
+                <span className="mgn-card-k">{p.kind}</span>
               </button>
               <span className="mgn-card-label mgn-hand">
                 <span className="mgn-card-write">
@@ -2497,6 +2527,7 @@ export default function MarginaliaPortfolioTemplate(props: MarginaliaPortfolioTe
 
       // the projects: a shuffled pile deals itself into a row while the sheet holds still
       q(".mgn-deal").forEach((sec) => {
+        if (root.clientWidth <= 860) return
         const cards = Array.from(sec.querySelectorAll(".mgn-card")) as HTMLElement[]
         if (!cards.length) return
         const n = cards.length
