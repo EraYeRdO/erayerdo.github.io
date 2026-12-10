@@ -1006,6 +1006,7 @@ const CSS = `
   .mgn-portrait-img img,.mgn-tool,.mgn-card>button,.mgn-qr{transition:none}
 }
 /* additions for this site */
+.mgn-case-title.mgn-case-title-long{font-size:clamp(40px,5.6cqi,96px)}
 .mgn-stack{list-style:none;margin:clamp(30px,4cqi,60px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(104px,10cqi,150px),1fr));gap:clamp(26px,3cqi,44px) clamp(14px,2cqi,30px);max-width:1100px}
 .mgn-stack-cell{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 .mgn-stack-cell .mgn-tool{width:clamp(56px,5.4cqi,76px);font-size:clamp(18px,1.8cqi,25px)}
@@ -1953,7 +1954,7 @@ function Case({ info, p, i, flip }: { info: SheetInfo; p: MgnProject; i: number;
               {meta ? " — " + meta : ""}
             </span>
           </div>
-          <Heading text={p.name} seed={40 + i} className="mgn-case-title" />
+          <Heading text={p.name} seed={40 + i} className={"mgn-case-title" + (p.name.length > 22 ? " mgn-case-title-long" : "")} />
           <p className="mgn-p" data-ink>
             <Marked text={p.summary} seed={200 + i * 11} />
           </p>
