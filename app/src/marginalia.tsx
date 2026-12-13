@@ -149,7 +149,7 @@ const LB_DEFAULT: MgnLabels = {
   top: "back to top", close: "close ×", contents: "Contents", screen: "screen", experience: "Experience", certs: "Certificates",
   openCert: "Open the PDF", tools: "Tools", photo: "photo",
   formTitle: "Send me a message", formName: "Your name", formMail: "Your email", formMsg: "Your message",
-  formSend: "Open in my email app", formErr: "Please fill in every field with a valid email address.", formNote: "",
+  formSend: "Send", formErr: "Please write a message first.", formSubject: "Message from your portfolio site", formNote: "",
   "sec.cover": "cover", "sec.hello": "hello", "sec.education": "education", "sec.experience": "experience", "sec.skills": "skills",
   "sec.projects": "projects", "sec.cases": "case studies", "sec.certs": "certificates", "sec.facts": "fun facts", "sec.thanks": "thank you",
 }
@@ -1021,18 +1021,22 @@ const CSS = `
 @container (max-width:520px){.mgn-bgd-i{width:48px;opacity:.16}}
 
 .mgn-fact-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-.mgn-form{max-width:1500px;margin:clamp(40px,6cqi,90px) auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,2.4cqi,34px) clamp(24px,4cqi,64px);padding-top:clamp(28px,3.4cqi,48px);border-top:1px solid var(--rule)}
-.mgn-form-title{grid-column:1/-1;font-size:clamp(24px,2.6cqi,38px);color:var(--mgn-pen)}
-.mgn-form label{display:grid;gap:8px;font-size:clamp(13px,1.05cqi,15px);color:var(--muted)}
-.mgn-form-wide{grid-column:1/-1}
-.mgn-form input,.mgn-form textarea{font:inherit;font-size:clamp(15px,1.2cqi,18px);color:var(--fg);background:transparent;border:0;border-bottom:1px solid color-mix(in oklab,var(--fg) 35%,transparent);padding:8px 2px;border-radius:0;resize:vertical;outline:none}
-.mgn-form textarea{line-height:1.6em;min-height:6.4em}
-.mgn-form input:focus,.mgn-form textarea:focus{border-bottom-color:var(--mgn-pen)}
-.mgn-form-foot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.mgn-form{display:grid;gap:10px;margin-top:clamp(16px,2cqi,26px);max-width:34em;justify-self:stretch}
+.mgn-form-msg{display:grid;gap:6px}
+.mgn-form-title{font-size:clamp(20px,1.9cqi,28px);color:var(--mgn-pen);line-height:1.1}
+.mgn-form input,.mgn-form textarea{font:inherit;font-size:clamp(14px,1.1cqi,16px);color:var(--fg);background:transparent;border:0;border-bottom:1px solid color-mix(in oklab,var(--fg) 35%,transparent);padding:6px 2px;border-radius:0;outline:none;min-width:0}
+.mgn-form textarea{resize:vertical;line-height:1.5em;min-height:4.8em;border:1px solid color-mix(in oklab,var(--fg) 25%,transparent);padding:10px 12px}
+.mgn-form input::placeholder,.mgn-form textarea::placeholder{color:var(--muted)}
+.mgn-form input:focus,.mgn-form textarea:focus{border-color:var(--mgn-pen)}
+.mgn-form-foot{display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap}
+.mgn-form-foot input{flex:1 1 12em}
+.mgn-form-send{position:relative;display:inline-flex;align-items:center;gap:8px;font-family:var(--mgn-hand);font-size:clamp(22px,2cqi,28px);color:var(--mgn-pen);padding:4px 2px}
+.mgn-form-send .mgn-draw{stroke-dashoffset:1;transition:stroke-dashoffset .45s cubic-bezier(.6,0,.2,1)}
+.mgn-form-send:hover .mgn-draw,.mgn-form-send:focus-visible .mgn-draw{stroke-dashoffset:0}
 .mgn-form-err{margin:0;color:#c0392b;font-size:14px;min-height:1.2em}
+.mgn-form-err:empty{min-height:0}
 .mgn-form-note{margin:0;color:var(--muted);font-size:13px}
-.mgn-form-send{position:relative;font-size:clamp(15px,1.25cqi,18px);color:var(--fg);font-weight:400}
-@container (max-width:860px){.mgn-fact-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.mgn-form{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:860px){.mgn-fact-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 
 .mgn-case-title.mgn-case-title-long{font-size:clamp(40px,5.6cqi,96px)}
 .mgn-stack{list-style:none;margin:clamp(30px,4cqi,60px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(104px,10cqi,150px),1fr));gap:clamp(26px,3cqi,44px) clamp(14px,2cqi,30px);max-width:1100px}
@@ -2305,6 +2309,7 @@ function Thanks({ info, thanks, portrait, name, email, links, letter, signature,
                   {copied ? LB.copied : ""}
                 </span>
               </button>
+              <ContactForm email={email} />
             </div>
           )}
           {links.length > 0 && (
@@ -2337,7 +2342,6 @@ function Thanks({ info, thanks, portrait, name, email, links, letter, signature,
           )}
         </div>
       </div>
-      {email && <ContactForm email={email} />}
       <footer className="mgn-foot">
         <span>
           {title} {year}
@@ -2361,22 +2365,32 @@ function ContactForm({ email }: { email: string }) {
   const send = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const f = new FormData(e.currentTarget)
-    const n = String(f.get("name") || "").trim(), m = String(f.get("email") || "").trim(), x = String(f.get("msg") || "").trim()
-    if (!n || !x || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) { setErr(LB.formErr); return }
+    const n = String(f.get("name") || "").trim(), x = String(f.get("msg") || "").trim()
+    if (!x) { setErr(LB.formErr); return }
     setErr("")
-    location.href = "mailto:" + email + "?subject=" + encodeURIComponent("Portfolio: " + n) + "&body=" + encodeURIComponent(x + "\n\n" + n + " · " + m)
+    const subject = LB.formSubject + (n ? " · " + n : "")
+    const body = x + (n ? "\n\n" + n : "")
+    window.location.href = "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body)
   }
   return (
-    <form className="mgn-form" onSubmit={send} noValidate data-rise>
-      <div className="mgn-form-title mgn-hand">{LB.formTitle}</div>
-      <label><span>{LB.formName}</span><input name="name" autoComplete="name" required /></label>
-      <label><span>{LB.formMail}</span><input name="email" type="email" autoComplete="email" required /></label>
-      <label className="mgn-form-wide"><span>{LB.formMsg}</span><textarea name="msg" rows={4} maxLength={1000} required /></label>
+    <form className="mgn-form" onSubmit={send} noValidate aria-label={LB.formTitle}>
+      <label className="mgn-form-msg">
+        <span className="mgn-form-title mgn-hand">{LB.formTitle}</span>
+        <textarea name="msg" rows={4} maxLength={1500} placeholder={LB.formMsg} onInput={() => err && setErr("")} />
+      </label>
       <div className="mgn-form-foot">
-        <p className="mgn-form-err" role="status">{err}</p>
-        {LB.formNote && <p className="mgn-form-note">{LB.formNote}</p>}
-        <button type="submit" className="mgn-cvbtn mgn-form-send">{LB.formSend}<PenMark kind="under" seed={83} padX={1} padY={5} /></button>
+        <input name="name" autoComplete="name" placeholder={LB.formName} aria-label={LB.formName} />
+        <button type="submit" className="mgn-form-send">
+          {LB.formSend}
+          <svg viewBox="0 0 24 24" width="22" height="22" className="mgn-ink" aria-hidden="true">
+            <path d="M3 11l18-8-7 18-3-7z" />
+            <path d="M11 14l10-11" />
+          </svg>
+          <PenMark kind="under" seed={83} padX={1} padY={5} />
+        </button>
       </div>
+      <p className="mgn-form-err" role="status">{err}</p>
+      {LB.formNote && <p className="mgn-form-note">{LB.formNote}</p>}
     </form>
   )
 }
