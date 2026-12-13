@@ -53,7 +53,7 @@ const tr = {
   labels: {
     scroll: "kaydırın", education: "Eğitim", scan: "okutun", openCv: "CV'mi aç", languages: "Diller", skills: "Yetkinlikler",
     more: "tam liste CV'mde", projects: "Projeler.", openCase: "Projeyi aç:", challenge: "amaç:", caseLink: "kodu GitHub'da incele",
-    formTitle: "Bana mesaj gönderin", formName: "Adınız soyadınız", formMail: "E-posta adresiniz", formMsg: "Mesajınız", formSend: "E-posta uygulamasında aç", formErr: "Lütfen tüm alanları doldurun ve geçerli bir e-posta adresi yazın.",
+    formTitle: "ya da buradan yazın:", formName: "Adınız (isteğe bağlı)", formMail: "E-posta adresiniz", formMsg: "Mesajınız…", formSend: "Gönder", formErr: "Lütfen önce bir mesaj yazın.", formSubject: "Portfolyo sitesinden mesaj",
     facts: "Bir de şunlar var", redraw: "yeniden çiz", touch: "İletişim:", copy: "Kopyala", copied: "kopyalandı!", top: "başa dön", close: "kapat ×",
     contents: "İçindekiler", screen: "görsel", experience: "Deneyim", certs: "Sertifikalar", openCert: "PDF'i aç", tools: "Araçlar",
     photo: "fotoğraf", numLocale: "tr-TR",
@@ -134,7 +134,7 @@ const en: typeof tr = {
   labels: {
     scroll: "scroll", education: "Education", scan: "scan me", openCv: "Open my CV", languages: "Languages", skills: "Skills",
     more: "the full list is in my CV", projects: "Projects.", openCase: "Open the project:", challenge: "goal:", caseLink: "view the code on GitHub",
-    formTitle: "Send me a message", formName: "Your full name", formMail: "Your email", formMsg: "Your message", formSend: "Open in my email app", formErr: "Please fill in every field and enter a valid email address.",
+    formTitle: "or write to me here:", formName: "Your name (optional)", formMail: "Your email", formMsg: "Your message…", formSend: "Send", formErr: "Please write a message first.", formSubject: "Message from portfolio site",
     facts: "Fun facts", redraw: "draw again", touch: "Get in touch:", copy: "Copy", copied: "copied!", top: "back to top", close: "close ×",
     contents: "Contents", screen: "picture", experience: "Experience", certs: "Certificates", openCert: "Open the PDF", tools: "Tools",
     photo: "photo", numLocale: "en-US",
