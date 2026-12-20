@@ -62,6 +62,16 @@ const tr = {
   } as MgnLabels,
   projects: [
     {
+      slug: "proje-telemetri", name: "Uydu Telemetrisinde Anomali Tespiti", tagline: "Operatörü alarma boğmadan arızayı yakalamak", kind: "Makine öğrenmesi · Uzay sistemleri", year: "Aralık 2026",
+      summary: "NASA'nın SMAP uydusu ve Curiosity gezgininin (MSL) gerçek telemetri verileri üzerinde uçtan uca çalışan bir anomali tespit sistemi. Her kanal için bir LSTM modeli sinyalin gelecek değerlerini tahmin ediyor, tahmin hatası kanala göre uyarlanan bir eşiği aşınca alarm veriyor. Isolation Forest'a göre yanlış alarmları [11 ila 71 kat] azalttı. Sonuçları ESA'nın anomali veri setinde de *dürüstçe* sınadım. Bulgular arXiv'e hazırlanan bir makalenin temelini oluşturuyor.",
+      challenge: "Bir alarm çaldığında operatörün gerçekten bakmaya değer bir şey görmesini sağlamak.",
+      points: ["Veri: NASA SMAP ve MSL'nin 81 kanalı ve 104 etiketli olay, doğrulama için ESA Anomaly Detection Benchmark (Mission 1)", "Yöntem: Telemanom tarzı LSTM tahminci, uyarlanır parametresiz eşik ve büyük bir sıçramanın küçük bir arızayı gizlemesini önleyen yinelemeli eşik araması", "Değerlendirme: nokta düzeltmesi olmadan olay bazlı precision, recall ve F1, ayrıca 10.000 adım başına yanlış alarm ve tespit gecikmesi", "Telemetriyi canlı gibi akıtan, alarmları önem derecesine göre sıralayan Streamlit operatör paneli; 66 birim testi"],
+      stats: [{ value: 81, label: "telemetri kanalı" }, { value: 71, suffix: "x", label: "daha az yanlış alarm" }, { value: 66, label: "birim testi" }],
+      tools: ["Python", "PyTorch", "scikit-learn", "pandas", "NumPy", "Streamlit", "Plotly", "pytest"],
+      captions: ["Takılı kalan sinyal ve alarmı", "Yanlış alarmlar: 1.357'den 19'a", "Operatör paneli"],
+      tag: "makale hazırlanıyor", href: "https://github.com/EraYeRdO/satellite-telemetry-anomaly",
+    },
+    {
       slug: "proje-psd", name: "Güç Spektral Yoğunluğu Kestirimi", tagline: "LMS ön filtrelemenin karşılaştırmalı analizi", kind: "Sinyal işleme · Haberleşme", year: "Şubat – Haziran 2026",
       summary: "LMS uyarlamalı ön filtrelemenin güç spektral yoğunluğu (PSD) kestirimine etkisini inceleyen karşılaştırmalı bir çalışma. Beş kestiriciyi üç farklı veri türü üzerinde *çok ölçütlü* bir değerlendirme çerçevesiyle karşılaştırdım; sonuçlar ön filtrelemenin doğruluğu [her durumda artırmadığını] gösteriyor. Bulgular, hazırlık aşamasındaki bir makalenin temelini oluşturuyor.",
       challenge: "LMS ön filtrelemenin kestirim doğruluğuna katkısını, nitelikleri birbirinden çok farklı sinyaller üzerinde nesnel ölçütlerle sınamak.",
@@ -143,6 +153,16 @@ const en: typeof tr = {
   },
   projects: [
     {
+      slug: "proje-telemetri", name: "Satellite Telemetry Anomaly Detection", tagline: "Catching faults without drowning operators in alarms", kind: "Machine learning · Space systems", year: "Dec 2026",
+      summary: "An end-to-end anomaly detection system built on real telemetry from NASA's SMAP satellite and the Curiosity rover (MSL). For each channel an LSTM forecasts the next values, and an alarm fires when the forecast error crosses a threshold that adapts to that channel. Compared with an Isolation Forest it cut false alarms [11 to 71 times]. I also tested the results *honestly* on ESA's anomaly dataset. The findings form the basis of a paper being prepared for arXiv.",
+      challenge: "To make sure that when an alarm goes off, the operator sees something worth looking at.",
+      points: ["Data: 81 channels and 104 labelled events from NASA SMAP and MSL, with the ESA Anomaly Detection Benchmark (Mission 1) for validation", "Method: a Telemanom-style LSTM forecaster, an adaptive non-parametric threshold, and an iterative threshold search so one large spike cannot hide a smaller fault", "Evaluation: event-wise precision, recall and F1 without point adjustment, plus false alarms per 10,000 steps and detection latency", "A Streamlit operator dashboard that replays telemetry live and ranks alarms by severity; 66 unit tests"],
+      stats: [{ value: 81, label: "telemetry channels" }, { value: 71, suffix: "x", label: "fewer false alarms" }, { value: 66, label: "unit tests" }],
+      tools: ["Python", "PyTorch", "scikit-learn", "pandas", "NumPy", "Streamlit", "Plotly", "pytest"],
+      captions: ["A stuck signal and its alarm", "False alarms: 1,357 down to 19", "The operator dashboard"],
+      tag: "paper in preparation", href: "https://github.com/EraYeRdO/satellite-telemetry-anomaly",
+    },
+    {
       slug: "proje-psd", name: "Power Spectral Density Estimation", tagline: "A comparative analysis of LMS pre-filtering", kind: "Signal processing · Communications", year: "Feb – Jun 2026",
       summary: "A comparative study of how LMS adaptive pre-filtering affects power spectral density (PSD) estimation. I compared five estimators on three kinds of data with a *multi-metric* evaluation framework; the results show that pre-filtering [does not always improve] accuracy. The findings form the basis of a paper in preparation.",
       challenge: "To measure, with objective metrics and on very different signals, what LMS pre-filtering contributes to estimation accuracy.",
@@ -183,6 +203,7 @@ const en: typeof tr = {
 
 // Görseller ve renkler iki dilde aynı
 const LOOK = [
+  { accent: "#5c4f8f", coverImage: P + "tlm-sinyal.png", images: [P + "tlm-sinyal.png", P + "tlm-alarm.png", P + "tlm-panel.png"], screens: ["image", "image", "chart"] },
   { accent: "#2d8f80", coverImage: P + "psd-spektrum.png", images: [A + "psd-lms-mse.jpg", P + "psd-spektrum.png", A + "psd-spektrogram.jpg"], screens: ["chart", "image", "chart"] },
   { accent: "#c0703f", coverImage: P + "2fa-kod.png", images: [P + "2fa-tus.png", P + "2fa-kod.png", P + "2fa-sure.png"], screens: ["image", "image", "image"] },
   { accent: "#3f5f8f", coverImage: P + "saglik-ekg.png", images: [P + "saglik-veri.png", P + "saglik-ekg.png", P + "saglik-pcb.png"], screens: ["image", "image", "image"] },
